@@ -36,9 +36,18 @@ import Text.Printf
 -- | Transforms an expression tree to a MathML XML tree
 writeMathML :: DisplayType -> [Exp] -> Element
 writeMathML dt exprs =
-  add_attr dtattr $ math $ showExp [] $ EGrouped
+  setAttribute "display" dt'
+  $ math
+  $ (if isDisplayStyle
+        then setAttribute "displaystyle" "true" -- see #314
+        else id)
+  $ showExp [] $ EGrouped
   $ map (everywhereExp (handleDownup dt)) exprs
-    where dtattr = Attr (unqual "display") dt'
+    where isDisplayStyle =
+            case exprs of
+              [EArray as _] -> dt == DisplayBlock &&
+                               (as == [AlignRight] || isRLSequence as)
+              _ -> False
           dt' =  case dt of
                       DisplayBlock  -> "block"
                       DisplayInline -> "inline"

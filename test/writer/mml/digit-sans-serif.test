@@ -5,6 +5,6 @@
 ]
 >>> mml
 <?xml version='1.0' ?>
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
   <mtext mathvariant="normal">𝟢𝟣𝟤𝟥𝟦𝟧𝟨𝟩𝟪𝟫</mtext>
 </math>

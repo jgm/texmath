@@ -2,7 +2,7 @@
 [ ESub (ENumber "") (EMathOperator "") ]
 >>> mml
 <?xml version='1.0' ?>
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
   <msub>
     <mn></mn>
     <mi mathvariant="normal"></mi>

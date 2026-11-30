@@ -2,7 +2,7 @@
 [ ESymbol Rel "\8739" , EIdentifier "x" , ESymbol Rel "\8739" ]
 >>> mml
 <?xml version='1.0' ?>
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
   <mrow>
     <mo>∣</mo>
     <mi>x</mi>
