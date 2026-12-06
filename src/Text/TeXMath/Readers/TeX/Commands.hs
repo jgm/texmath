@@ -27,6 +27,7 @@ module Text.TeXMath.Readers.TeX.Commands
   , enclosures
   , operators
   , symbols
+  , unicodeOverrides
   , siUnitMap
   )
 where
@@ -36,6 +37,7 @@ import qualified Data.Set as Set
 import Text.TeXMath.Types
 import Text.TeXMath.Unicode.ToTeX (symbolMap)
 import Data.Text (Text)
+import qualified Data.Text as T
 import Data.Ratio ((%))
 
 -- Note: cal and scr are treated the same way, as unicode is lacking such two different sets for those.
@@ -151,6 +153,18 @@ operators = M.fromList [
 
 symbols :: M.Map Text Exp
 symbols = symbolMapOverrides <> symbolMap
+
+-- | Unicode characters that should get the same type as the command
+-- that produces them, so that e.g. U+2200 behaves like @\\forall@ (#308).
+-- We don't do this for all overrides: some characters get different
+-- types from different commands (e.g. @\\neg@ and @\\lnot@), and some
+-- overrides should not spread (e.g. @\\amalg@ is Bin, but U+2210 is
+-- the n-ary coproduct).
+unicodeOverrides :: M.Map Char Exp
+unicodeOverrides = M.fromList
+  [ (c, e) | cmd <- ["\\forall", "\\exists"]
+           , Just e@(ESymbol _ t) <- [M.lookup cmd symbolMapOverrides]
+           , [c] <- [T.unpack t] ]
 
 -- These are the cases where texmath historically diverged
 -- from symbolMap.  We may want to remove some of these overrides,

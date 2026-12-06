@@ -1,0 +1,16 @@
+<<< tex
+\forall x \exists y ∀x ∃y
+>>> mml
+<?xml version='1.0' ?>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow>
+    <mo>∀</mo>
+    <mi>x</mi>
+    <mo>∃</mo>
+    <mi>y</mi>
+    <mo>∀</mo>
+    <mi>x</mi>
+    <mo>∃</mo>
+    <mi>y</mi>
+  </mrow>
+</math>

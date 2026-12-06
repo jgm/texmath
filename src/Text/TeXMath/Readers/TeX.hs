@@ -50,7 +50,7 @@ import Text.TeXMath.Unicode.ToUnicode (toUnicode)
 import Text.TeXMath.Shared (getSpaceChars)
 import Text.TeXMath.Readers.TeX.Commands ( styleOps, alphabetOps, textOps,
                                            enclosures, operators, symbols,
-                                           siUnitMap )
+                                           unicodeOverrides, siUnitMap )
 import qualified Data.Set as Set
 import Data.Text.Read (decimal)
 
@@ -709,7 +709,8 @@ unicode :: TP Exp
 unicode = lexeme $
   do
     c <- satisfy (not . isAscii)
-    return (ESymbol (getSymbolType c) $ T.singleton c)
+    return $ fromMaybe (ESymbol (getSymbolType c) $ T.singleton c)
+                       (M.lookup c unicodeOverrides)
 
 -- special is to catch some things that otherwise cause parse errors,
 -- e.g. $\"y$ or $`x$ -- see #296
