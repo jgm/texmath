@@ -1,0 +1,13 @@
+<<< tex
+a:::b
+>>> mml
+<?xml version='1.0' ?>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow>
+    <mi>a</mi>
+    <mo rspace="0em">:</mo>
+    <mo rspace="0em" lspace="0em">:</mo>
+    <mo lspace="0em">:</mo>
+    <mi>b</mi>
+  </mrow>
+</math>
