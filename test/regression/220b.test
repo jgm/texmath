@@ -1,0 +1,19 @@
+<<< tex
+\left(a::b\middle|c::d\right)
+>>> mml
+<?xml version='1.0' ?>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow>
+    <mo stretchy="true" form="prefix">(</mo>
+    <mi>a</mi>
+    <mo rspace="0em">:</mo>
+    <mo lspace="0em">:</mo>
+    <mi>b</mi>
+    <mo stretchy="true" form="infix">|</mo>
+    <mi>c</mi>
+    <mo rspace="0em">:</mo>
+    <mo lspace="0em">:</mo>
+    <mi>d</mi>
+    <mo stretchy="true" form="postfix">)</mo>
+  </mrow>
+</math>

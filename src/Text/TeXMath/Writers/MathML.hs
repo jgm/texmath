@@ -126,7 +126,7 @@ makeText a s = case (leadingSp, trailingSp) of
 makeArray :: [TextType] -> [Alignment] -> [ArrayLine] -> Element
 makeArray tt as ls = unode "mtable" $
   map (unode "mtr" .
-    zipWith (\a -> setAlignment a .  unode "mtd". showExps tt) as') ls
+    zipWith (\a -> setAlignment a .  unode "mtd". showRow tt) as') ls
    -- see #205 on the need for style attributes:
    where setAlignment AlignLeft    =
            withAttribute "columnalign" "left" .
@@ -183,6 +183,23 @@ showExp' tt e =
 showExps :: [TextType] -> [Exp] -> [Element]
 showExps tt = map (showExp tt) . insertFunctionApps
 
+-- In a row TeX leaves no space between adjacent relation symbols. The
+-- operator dictionary still supplies their spacing on the outside of a run.
+spaceRelations :: [(Bool, Element)] -> [Element]
+spaceRelations ((True, x) : (True, y) : xs) =
+  withAttribute "rspace" "0em" x :
+  spaceRelations ((True, withAttribute "lspace" "0em" y) : xs)
+spaceRelations ((_, x) : xs) = x : spaceRelations xs
+spaceRelations [] = []
+
+rowItem :: [TextType] -> Exp -> (Bool, Element)
+rowItem tt e = (isRelation e, showExp tt e)
+  where isRelation (ESymbol Rel _) = True
+        isRelation _               = False
+
+showRow :: [TextType] -> [Exp] -> [Element]
+showRow tt = spaceRelations . map (rowItem tt) . insertFunctionApps
+
 insertFunctionApps :: [Exp] -> [Exp]
 -- handle this as a special case, or we get an infinite loop
 -- since we insert a new EGrouped to which insertFunctionApp will be applied.
@@ -222,10 +239,11 @@ showExp tt e =
   in case e of
    ENumber x        -> vnode "mn" x
    EGrouped [x]     -> showExp tt x
-   EGrouped xs      -> mrow $ showExps tt xs
+   EGrouped xs      -> mrow $ showRow tt xs
    EDelimited start end xs -> mrow $
      [ makeStretchy FPrefix (vnode "mo" start) | not (T.null start) ] ++
-     map (either (makeStretchy FInfix . vnode "mo") (showExp tt)) xs ++
+     spaceRelations (map (either ((False,) . makeStretchy FInfix . vnode "mo")
+                                 (rowItem tt)) xs) ++
      [ makeStretchy FPostfix (vnode "mo" end)
         | not (T.null end) ]
    EIdentifier x    -> vnode "mi" x
