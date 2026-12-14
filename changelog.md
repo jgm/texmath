@@ -1,3 +1,251 @@
+texmath (0.13.4)
+
+  * Allow pandoc-types 1.24.
+
+  * Omit inner spacing between adjacent MathML relation symbols (#220,
+    Akshay Kumar Sharma).
+
+  * TeX reader: treat unicode ∀ and ∃ like \forall and \exists. (#3085,
+    KainanP).
+
+  * TeX reader: fix `\varnothing`, `\backslash`, `\setminus` (#313).
+
+  * TeX reader: use U+2016 for double verticla line delim (#312).
+    Previously we used U+2225 (parallel relation).
+    Also change StarMath writer so it allows U+2016 as a delim.
+
+  * TeX reader: don't reparse a script after an error inside it (#310,
+    Laksh Agarwal).
+
+  * TeX reader: keep a trailing control space (#311, Laksh Agarwal).
+
+  * TeX reader: `\quad` in `\text` is an em space; support `\qquad`.
+
+  * TeX reader: don't group macro expansions containing `\\`, `&`,
+    `\left` etc.
+  * TeX reader: allow text commands nested inside `\text`.
+
+  * TeX reader: support more forms of `\hspace` and `\mspace`.
+
+  * TeX reader: don't drop content in `\mathop`.
+    `\mathop{...}` discarded anything that couldn't be converted to
+    an operator name. Only make an EMathOperator if all of
+    the content can be converted; otherwise keep the content.
+
+  * TeX reader: handle `\\` and `\%` in macro definitions.
+    In a macro body like {\\}, the first backslash was taken as an
+    ordinary character and then \} as an escaped brace, so the
+    closing brace was swallowed and the definition failed to parse.
+    Similarly, in {50\%} the % was taken as the start of a comment.
+    Consume \\ and \% as pairs.
+
+  * TeX reader: fix siunitx `+-` and uppercase E in `\num`.
+
+  * TeX reader: parse `$$...$$` inside `\text` correctly.
+
+  * TeX reader: a trailing `\\` in an array doesn't add an empty row.
+
+  * TeX reader: show the right snippet in parse errors.
+    Error positions refer to the text after macro expansion, but
+    the snippet was taken from the original input, so when macros
+    were defined the error showed an unrelated line (often a
+    \newcommand). Take the snippet from the expanded text instead.
+
+  * TeX reader: cap the size of macro expansions.
+    Stop expanding (and leave the input unexpanded, as we do for
+    other macro loops) if the expansion grows beyond 100 times
+    the original size plus 10000 characters.
+
+  * TeX reader: parse sub/superscripts in linear time.
+
+  * TeX reader: math alphabet commands replace enclosing alphabets (#307).
+    In LaTeX, `\mathbf{\mathit{H}}` gives an italic H and
+    `\mathit{\mathbf{H}}` gives a bold upright H: the innermost
+    math alphabet command wins.  Additive commands like `\boldsymbol`
+    still combine with enclosing styles. The reader now leaves
+    children that are already styled by an inner alphabet command
+    unwrapped when applying an alphabet command, so writers that
+    combine nested styles produce the LaTeX result.
+
+  * OMML reader: treat `sty="p"` as upright (TextNormal).
+    Plain style is only applied to letters, which are otherwise
+    italic; numbers, symbols, operator names, and uppercase Greek
+    are upright anyway and are left unwrapped.
+
+  * OMML reader: recognize `&` in styled runs as an `eqArr` alignment point.
+
+  * OMML reader: keep multi-digit and decimal numbers together.
+
+  * OMML reader: improve handling of braces in `m:groupChr`.
+
+  * OMML reader: an empty `begChr`/`endChr`/`sepChr` means no delimiter.
+    `m:d` with e.g. `<m:begChr m:val=""/>` was read with a space as
+    the delimiter, producing a stray space in the output (e.g.
+    `\right.\ ` in TeX). Use an empty delimiter instead, and omit
+    the separator when `sepChr` is empty.
+
+  * OMML reader: handle tracked changes inside math arguments.
+
+  * OMML reader: don't lose the script when combined with a style.
+    `m:scr` combined with m:sty lost information: double-struck with
+    `sty=i` became TextItalic, etc. Rewrite the mapping
+    to look at the script first and then the style.
+
+  * OMML reader: don't drop elements with missing optional children.
+
+  * MathML reader: collapse whitespace in token elements.
+    MathML specifies that whitespace (space, tab, newline, carriage
+    return) in token elements is trimmed at the ends and collapsed
+    to a single space internally. We only trimmed, and didn't treat
+    carriage return as whitespace. Non-breaking spaces are still
+    preserved.
+
+  * MathML reader: handle empty `semantics` element.
+
+  * MathML reader: `mtext` and `ms` inherit the style of an enclosing
+    `mstyle`.
+
+  * MathML reader: ignore whitespace in `mfenced` separators.
+
+  * MathML reader: support multiple values in `columnalign`.
+
+  * MathML reader: respect explicit `mathvariant="normal"`.
+    <mi mathvariant="normal">x</mi> was previously read as a plain
+    (italic) identifier, because the default style in the reader state
+    was TextNormal, so an explicit normal looked redundant.
+
+  * MathML reader: nested `mstyle`without `mathvariant` keeps the style.
+
+  * MathML reader: keep superscripts on stretchy middle operators.
+
+  * The MathML reader now gives mtext inside a styled mstyle the
+    style itself (EText TextBold etc.), so MathML input doesn't
+    depend on the writer passing the style down. The font-sample
+    writer tests, whose native inputs had the older reader form
+    (EText TextNormal inside EStyled), are updated to the current
+    form; their expected output is unchanged.
+
+  * MathML reader: only inherit attributes from `mstyle`.
+    Previously every element's attributes were added to the
+    inherited state, so e.g. linethickness on an mfrac applied to
+    fractions nested inside it, columnalign on an mtable applied
+    to nested tables, and accent="true" on an mover turned
+    operators in the base into accents. Now only mstyle attributes are
+    inherited.
+
+  * MathML reader: recognize unitless and px/% zero linethickness.
+
+  * TeX writer: escape more Unicode space characters.
+
+  * TeX writer: don't wrap non-word multi-char symbols in `\text`.
+    Multi-character Bin/Rel/Op symbols were written as
+    `\mathrel{\text{...}}`, but the converted symbol can contain
+    math-only commands. Only use `\text` for symbols consisting of
+    letters (to keep them upright).
+
+  * TeX writer: write `{}` for an empty script base.
+
+  * TeX writer: terminate control words in `\text` with `{}`.
+    E.g., `textasciitilde{}`.
+
+  * TeX writer: allow more characters as `\left`/`\middle`/`\right`
+    delimiters. Add `/`, `\backslash`, the vertical arrows, and
+    U+27E8/U+27E9 (`\langle/\rangle` as produced by the TeX reader) to
+    the list of characters that can follow `\left`, `\middle` and `\right`.
+
+  * MathML writer: add displaystyle attribute to certain mtables (#314).
+    When an mtable is the only element and DisplayStyle is DisplayBlock
+    and the alignment alternates R, L, ..., then we set
+    `displaystyle="true"`. This is meant to catch `marray`s that result
+    from `align` environments. As an unrelated side effect of
+    this change, the order of xmlns and display attributes on the
+    math element is switched.
+
+  * MathML writer: enclosing math styles don't apply to text.
+    EText TextNormal inside EStyled took on the enclosing style, so
+    `\mathbf{\text{ab}}` gave bold text. In TeX, `\mathbf` (a math
+    alphabet) has no effect on `\text`, which uses the surrounding text
+    font, so this is not bold; the OMML writer already treated it
+    that way. Write EText with its own style only.
+
+  * MathML writer: avoid duplicate size attributes for nested EScaled.
+
+  * Fix `\mathbf{H}` -> MathML (#307). This should be bold upright,
+    not bold italic. The MathML writer now tracks the full stack of
+    nested styles rather than just the innermost one, and combines
+    them using the same logic as the OMML writer. This is needed
+    because of the change in the TeX reader to produce (Bold (Normal
+    (Identifier))) for `\mathbf`.
+
+  * Fix `\mathbf{H}` -> OMML. This should not be italic (#307).
+
+  * OMML writer: don't fill hidden empty n-ary sub/sup with ZWSP (#309,
+    Catloer).
+
+  * OMML writer: don't lose differing separators in `m:d`.
+    `m:d` has a single sepChr, and the writer used the first separator
+    for all of them, so \left( a \middle| b \middle\| c \right)`
+    gave `a | b | c`. When the separators differ, write the content as
+    a single `m:e` with each separator as an ordinary (non-stretching)
+    character. When they are all the same, `m:d` with sepChr is used as
+    before.
+
+  * OMML writer: write `\underbrace` etc. as a stretchy `groupChr`.
+
+  * Typst writer: put explicit under/over scripts below/above the base.
+    EUnder/EOver/EUnderover were written as ordinary sub/superscripts,
+    so \underset{x}{a+b} gave a + b_x: the script attached to b only,
+    and beside it rather than below.
+
+  * Typst writer: fix accents over groups.
+
+  * Typst writer: escape quoted operator names.
+
+  * Typst writer: fix arrow accents.
+
+  * Typst writer: fix `\underbracket`.
+
+  * Typst writer: don't emit "and" as a bare operator name.
+
+  * Typst writer: escape special characters in numbers.
+
+  * Typst writer: escape `&`. & is an alignment point in Typst math.
+
+  * Typst writer: use `frac()` for nested or delimited fraction operands.
+
+  * Typst writer: keep grouping of script bases.
+    A base that isn't a single unit lost its grouping when a sub-
+    or superscript was attached: e.g., `\frac{a}{b}^2` gave `a / b^2` (a over
+    b squared). Use `frac(...)` for a fraction base, and `attach(base, b: ..,
+    t: ..)` for a multi-element group or a base that already has
+    scripts (parentheses can't be used, since Typst would display
+    them). Empty scripts are omitted.
+
+  * Typst and StarMath writers: avoid quadratic appends.
+
+  * StarMath writer: quote special characters and reserved words.
+
+  * Pandoc writer: combine nested styles. EStyled replaced the
+    enclosing style rather than combining with it. Since `\mathbf{x}` is
+    TextBold over TextNormal, the bold was lost entirely (x was
+    rendered plain), and `\boldsymbol{\mathit{y}}` gave italic rather
+    than bold italic. Combine styles with combineStyles, as the MathML
+    and OMML writers do.
+
+  * Eqn writer: don't drop or shift cells in ragged arrays.
+
+  * Eqn writer: use eqn's accent keywords.
+
+  * Eqn writer: quote keywords and special characters.
+
+  * Text.TeXMath.Shared: export `combineStyles` [API change].
+    Use this in MathML and OMML writers.
+
+  * Symbol font table: remove duplicate keys.
+    This affects OMML `w:sym` characters in the Symbol font.
+
+  * `getSpaceChars`: no stray hair space for whole-number widths.
+
 texmath (0.13.3.5)
 
   * Fix packaging error in 0.13.3.4 (uncommitted file in tests).
