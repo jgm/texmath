@@ -1,3 +1,29 @@
+texmath (0.13.5)
+
+  * Use fast-xml to parse MathML and OMML in the readers (#317, José
+    Lorenzo Rodríguez). `readMathML` and `readOMML` now parse with
+    fast-xml instead of the xml package. The new internal module
+    Text.TeXMath.Readers.XML converts fast-xml's tree into a
+    Text.XML.Light element, so the exposed API is unchanged.
+    XML parsing is now significantly faster, and dependencies are
+    reduced.
+
+    The MathML entities from EntityMap are passed to fast-xml, so
+    references like &alpha; still work without a DTD.
+
+    EntityMap now exports `entityList` [API change].
+
+    Behaviour changes:
+
+    - Malformed XML is an error. xml-light accepted some of it, for
+      example a missing end tag.
+    - An undeclared entity is an error, except in a document with an
+      external DTD, where it is skipped (badEntity1). xml-light kept the
+      entity's name as text.
+    - Parse errors say what is wrong.
+
+    fast-xml needs base >= 4.18 (GHC 9.6), so the lower bound moves up.
+
 texmath (0.13.4)
 
   * Allow pandoc-types 1.24.
