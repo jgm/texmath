@@ -76,9 +76,11 @@ Flag server
   manual:            True
 
 Library
-    Build-depends:       base >= 4.11 && < 5,
+    Build-depends:       base >= 4.18 && < 5,
                          syb >= 0.4.2 && < 0.8,
                          xml,
+                         fast-xml >= 0.2.0.2 && < 0.3,
+                         bytestring,
                          parsec >= 3,
                          containers,
                          pandoc-types >= 1.20 && < 1.25,
@@ -108,6 +110,7 @@ Library
                          Text.TeXMath.Unicode.Fonts
                          Text.TeXMath.Shared
     Other-modules:       Text.TeXMath.Readers.TeX.Commands
+                         Text.TeXMath.Readers.XML
                          Paths_texmath
     Autogen-modules:     Paths_texmath
     if impl(ghc >= 6.12)
@@ -131,9 +134,11 @@ Executable texmath
     Ghc-Prof-Options:  -fprof-auto-exported
     if flag(executable)
       Buildable:         True
-      Build-Depends:     base >= 4.11 && < 5,
+      Build-Depends:     base >= 4.18 && < 5,
                          texmath,
                          xml,
+                         fast-xml >= 0.2.0.2 && < 0.3,
+                         bytestring,
                          pandoc-types >= 1.20 && < 1.25,
                          aeson,
                          bytestring,
@@ -154,7 +159,7 @@ Executable texmath-server
     Ghc-Prof-Options:  -fprof-auto-exported
     if flag(server)
       Buildable:         True
-      Build-Depends:     base >= 4.8 && < 5
+      Build-Depends:     base >= 4.18 && < 5
                        , texmath
                        , aeson
                        , text
@@ -174,13 +179,15 @@ Test-Suite test-texmath
     Type:                exitcode-stdio-1.0
     Main-Is:             test-texmath.hs
     Hs-Source-Dirs:      test
-    Build-Depends:       base >= 4.11 && < 5,
+    Build-Depends:       base >= 4.18 && < 5,
                          texmath,
                          directory > 1.2.5,
                          filepath,
                          pretty-show,
                          bytestring,
                          xml,
+                         fast-xml >= 0.2.0.2 && < 0.3,
+                         bytestring,
                          text,
                          tasty,
                          tasty-golden,
