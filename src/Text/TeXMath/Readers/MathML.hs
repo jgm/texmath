@@ -40,6 +40,7 @@ import Text.XML.Light hiding (onlyText)
 import Text.TeXMath.Types
 import Text.TeXMath.Readers.MathML.MMLDict (getMathMLOperator)
 import Text.TeXMath.Readers.MathML.EntityMap (getUnicode)
+import Text.TeXMath.Readers.XML (parseXMLElement)
 import Text.TeXMath.Shared (getTextType, readLength, getOperator, fixTree,
                             getSpaceWidth, isEmpty, empty)
 import Text.TeXMath.Unicode.ToTeX (getSymbolType)
@@ -62,7 +63,7 @@ readMathML :: T.Text -> Either T.Text [Exp]
 readMathML inp = map fixTree <$>
   (runExcept (flip runReaderT defaultState (i >>= parseMathML)))
   where
-    i = maybeToEither "Invalid XML" (parseXMLDoc inp)
+    i = either (throwError . ("Invalid XML: " <>)) return (parseXMLElement inp)
 
 data MMLState = MMLState { attrs :: [Attr]
                          , position :: Maybe FormType

@@ -40,6 +40,7 @@ import Data.List (intercalate)
 import Data.Char (isDigit, isLetter, readLitChar)
 import qualified Data.Text as T
 import Text.TeXMath.Types
+import Text.TeXMath.Readers.XML (parseXMLElement)
 import Text.TeXMath.Shared (fixTree, getSpaceWidth, getOperator,
                             isUppercaseGreek)
 import Text.TeXMath.Unicode.ToTeX (getSymbolType)
@@ -47,11 +48,12 @@ import Text.TeXMath.Unicode.Fonts (getUnicode, textToFont)
 import Data.List.Split (splitWhen)
 
 readOMML :: T.Text -> Either T.Text [Exp]
-readOMML s | Just e <- parseXMLDoc s =
-  case elemToOMML e of
-    Just exs -> Right $ map fixTree $ unGroup exs
-    Nothing   -> Left "xml file was not an <m:oMathPara> or <m:oMath> element."
-readOMML _ = Left "Couldn't parse OMML file"
+readOMML s = case parseXMLElement s of
+  Right e ->
+    case elemToOMML e of
+      Just exs -> Right $ map fixTree $ unGroup exs
+      Nothing   -> Left "xml file was not an <m:oMathPara> or <m:oMath> element."
+  Left err -> Left $ "Couldn't parse OMML file: " <> err
 
 unGroup :: [Exp] -> [Exp]
 unGroup [EGrouped exps] = exps
