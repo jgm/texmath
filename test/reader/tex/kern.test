@@ -1,0 +1,15 @@
+<<< tex
+a\kern 1pt b\kern-1pt c{\mkern 1mu}d\mkern-3mu e\kern1.5em f
+>>> native
+[ EIdentifier "a"
+, ESpace (1 % 12)
+, EIdentifier "b"
+, ESpace ((-1) % 12)
+, EIdentifier "c"
+, ESpace (1 % 18)
+, EIdentifier "d"
+, ESpace ((-1) % 6)
+, EIdentifier "e"
+, ESpace (3 % 2)
+, EIdentifier "f"
+]

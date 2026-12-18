@@ -838,28 +838,37 @@ root c = do
 
 xspace :: Text -> TP Exp
 xspace "\\enspace" = return $ ESpace (1/2)
-xspace "\\mspace" =
-  braces $ do
-    n <- spaceNumber
-    lexeme $ string "mu"
-    return $ ESpace (n / 18)
+xspace "\\mspace" = ESpace <$> braces muDimension
+xspace "\\mkern" = ESpace <$> muDimension
 xspace "\\hspace" = do
   optional (lexeme (char '*'))
-  braces $ do
-    n <- spaceNumber
-    scaleFactor <- lexeme $ choice $ map (\(u, f) -> f <$ try (string u))
-      [ ("em", 1)
-      , ("pt", 1/12)
-      , ("in", 6)
-      , ("cm", 50/21)
-      , ("mm", 5/21)
-      , ("ex", 43/100)
-      , ("mu", 1/18)
-      , ("pc", 1)      -- 1pc = 12pt
-      , ("bp", 1/12)   -- 1bp ~ 1pt
-      ]
-    return $ ESpace (n * scaleFactor)
+  ESpace <$> braces dimension
+xspace "\\kern" = ESpace <$> dimension
 xspace _ = mzero
+
+-- | A math-unit dimension, e.g. @3mu@, converted to ems.
+muDimension :: TP Rational
+muDimension = do
+  n <- spaceNumber
+  lexeme $ string "mu"
+  return $ n / 18
+
+-- | A dimension, e.g. @1.5pt@, converted to ems.
+dimension :: TP Rational
+dimension = do
+  n <- spaceNumber
+  scaleFactor <- lexeme $ choice $ map (\(u, f) -> f <$ try (string u))
+    [ ("em", 1)
+    , ("pt", 1/12)
+    , ("in", 6)
+    , ("cm", 50/21)
+    , ("mm", 5/21)
+    , ("ex", 43/100)
+    , ("mu", 1/18)
+    , ("pc", 1)      -- 1pc = 12pt
+    , ("bp", 1/12)   -- 1bp ~ 1pt
+    ]
+  return $ n * scaleFactor
 
 -- | A signed decimal number, as in the argument of @\\hspace@.
 spaceNumber :: TP Rational
