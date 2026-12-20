@@ -309,6 +309,12 @@ writeExp (ECancel ForwardSlash e) = "cancel(" <> writeExp e <> ")"
 writeExp (ECancel BackSlash e) = "cancel(" <> writeExp e <> ", inverted: #true)"
 writeExp (ECancel XSlash e) = "cancel(" <> writeExp e <> ", cross: #true)"
 writeExp (EPhantom e) = "#hide[$" <> writeExp e <> "$]"
+-- A scaled symbol (from \big, \Bigg etc.) is stretched vertically, as in TeX.
+-- Scaling it in both directions would make it wider and its strokes heavier.
+writeExp (EScaled size e@(ESymbol _ s))
+  | not (T.null s) =
+  "stretch" <> inParens (escBracket (writeExp e) <> ", size: #" <>
+                         tshow (floor (100 * size) :: Int) <> "%")
 writeExp (EScaled size e) =
   "#scale(x: " <> tshow (floor (100 * size) :: Int) <>
           "%, y: " <> tshow (floor (100 * size) :: Int) <>

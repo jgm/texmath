@@ -1,0 +1,23 @@
+<<< native
+[ EScaled (6 % 5) (ESymbol Open "(")
+, EIdentifier "x"
+, EScaled (6 % 5) (ESymbol Close ")")
+, EScaled (9 % 5) (ESymbol Open "[")
+, EIdentifier "x"
+, EScaled (9 % 5) (ESymbol Close "]")
+, EScaled (12 % 5) (ESymbol Open "{")
+, EIdentifier "x"
+, EScaled (12 % 5) (ESymbol Close "}")
+, EScaled (3 % 1) (ESymbol Open "|")
+, EIdentifier "x"
+, EScaled (3 % 1) (ESymbol Open "|")
+, EScaled (9 % 5) (ESymbol Open "\10216")
+, EIdentifier "x"
+, EScaled (9 % 5) (ESymbol Close "\10217")
+, EScaled (12 % 5) (ESymbol Close "\8214")
+, EIdentifier "x"
+, EScaled (12 % 5) (ESymbol Close "\8214")
+, EScaled (9 % 5) (ESymbol Ord "/")
+]
+>>> typst
+stretch(\(, size: #120%) x stretch(\), size: #120%) stretch(\[, size: #180%) x stretch(\], size: #180%) stretch(\{, size: #240%) x stretch(\}, size: #240%) stretch(\|, size: #300%) x stretch(\|, size: #300%) stretch(chevron.l, size: #180%) x stretch(chevron.r, size: #180%) stretch(bar.v.double, size: #240%) x stretch(bar.v.double, size: #240%) stretch(\/, size: #180%)
