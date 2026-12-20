@@ -1,0 +1,25 @@
+<<< native
+[ ESub
+    (EDelimited
+       ""
+       "|"
+       [ Right
+           (EFraction
+              NormalFrac
+              (EGrouped [ ESymbol Ord "\8706" , EIdentifier "f" ])
+              (EGrouped [ ESymbol Ord "\8706" , EIdentifier "x" ]))
+       ])
+    (EGrouped [ EIdentifier "x" , ESymbol Rel "=" , ENumber "0" ])
+, ESymbol Bin "+"
+, EDelimited "{" "" [ Right (EIdentifier "x") ]
+, ESymbol Bin "+"
+, EDelimited "" "}" [ Right (EIdentifier "y") ]
+, ESymbol Bin "+"
+, EDelimited "(" "|" [ Right (EIdentifier "z") ]
+, ESymbol Bin "+"
+, EDelimited "[" "|" [ Right (EIdentifier "w") ]
+, ESymbol Bin "+"
+, EDelimited "" "" [ Right (EIdentifier "v") ]
+]
+>>> typst
+lr(frac(partial f, partial x)|)_(x = 0) + lr(\{x) + lr(y\}) + lr(\(z|) + lr(\[w|) + v

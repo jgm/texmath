@@ -94,6 +94,13 @@ esc t =
     needsEscape '&' = True -- alignment point
     needsEscape _ = False
 
+-- | Escape a lone bracket, so that Typst does not try to match it with
+-- another bracket.
+escBracket :: Text -> Text
+escBracket c
+  | c `elem` ["(", ")", "[", "]", "{", "}"] = "\\" <> c
+  | otherwise = c
+
 escInQuotes :: Text -> Text
 escInQuotes t =
   if T.any needsEscape t
@@ -330,18 +337,29 @@ writeExp (EDelimited "\x2225" "\x2225" [Right (EArray _aligns rows)]) =
 writeExp (EDelimited op "" [Right (EArray [AlignLeft, AlignLeft] rows)]) =
   "cases" <> inParens("delim: " <> inQuotes op <> mconcat (map toCase rows))
    where toCase = (", " <>) . T.intercalate " & " . map writeExps
-writeExp (EDelimited open close es) =
-  if isDelim open && isDelim close
-     then
-       (if matchedPair open close &&  -- see #233
-            not (any (\x -> x == Left open || x == Left close) es)
-           then id
-           else ("lr" <>) . inParens)
-          (renderOpen open <> body <> renderClose close)
-     else esc open <> body <> esc close
+writeExp (EDelimited open close es)
+  -- lr(...) cannot stretch a delimiter across the rows of an array, so a
+  -- one-sided delimiter around an array is left as it was.
+  | isDelim open && isDelim close
+  , not ((T.null open || T.null close) && any isArray es) =
+      if T.null open && T.null close
+         then body
+         else if matchedPair open close &&  -- see #233
+                 not (any (\x -> x == Left open || x == Left close) es)
+                 then renderOpen open <> body <> renderClose close
+                 -- Within lr(...), a bracket that is not matched by its
+                 -- partner must be escaped: otherwise Typst pairs it with
+                 -- lr's own parentheses, or reports an unclosed delimiter.
+                 -- An empty side (\left. or \right.) is simply omitted, and
+                 -- lr stretches the remaining delimiter to fit.
+                 else "lr" <> inParens (renderOpen (escBracket open) <> body
+                                          <> renderClose (escBracket close))
+  | otherwise = esc open <> body <> esc close
   where fromDelimited (Left e)  = "mid(" <> renderSymbol e <> ")"
         fromDelimited (Right e) = writeExp e
-        isDelim c = c `elem` ["(",")","[","]","{","}","|","||","\x2016"]
+        isDelim c = c `elem` ["","(",")","[","]","{","}","|","||","\x2016"]
+        isArray (Right EArray{}) = True
+        isArray _ = False
         renderOpen e =
           if T.all isAscii e
              then e
