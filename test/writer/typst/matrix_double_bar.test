@@ -1,0 +1,4 @@
+<<< tex
+\left\| \begin{matrix} a & b \\ c & d \end{matrix} \right\|
+>>> typst
+mat(delim: "‖", a, b; c, d)
