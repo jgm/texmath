@@ -1,0 +1,10 @@
+<<< tex
+\underleftarrow{AB}+\underrightarrow{x}
+>>> native
+[ EUnder
+    False
+    (EGrouped [ EIdentifier "A" , EIdentifier "B" ])
+    (ESymbol TUnder "\8592")
+, ESymbol Bin "+"
+, EUnder False (EIdentifier "x") (ESymbol TUnder "\8594")
+]

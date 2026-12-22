@@ -247,7 +247,12 @@ writeExp (EOver convertible b e1) = do
       tellGroup (writeExp e1)
     _ -> writeScript Over convertible b e1
 writeExp (EUnder convertible b e1) =
-  writeScript Under convertible b e1
+  case e1 of
+    ESymbol TUnder "\8592" -> accent "\\underleftarrow"
+    ESymbol TUnder "\8594" -> accent "\\underrightarrow"
+    ESymbol TUnder "\8596" -> accent "\\underleftrightarrow"
+    _ -> writeScript Under convertible b e1
+ where accent cmd = tell [ControlSeq cmd] >> tellGroup (writeExp b)
 writeExp (EUnderover convertible b e1@(ESymbol Accent _) e2) =
  writeExp (EUnder convertible (EOver False b e2) e1)
 writeExp (EUnderover convertible b e1 e2@(ESymbol Accent _)) =

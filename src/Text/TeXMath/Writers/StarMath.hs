@@ -645,6 +645,8 @@ renderExpIn dt ctx e =
           pure $ op <> " to " <> over' <> " "
       | otherwise -> Nothing
 
+    EUnder _ base under
+      | isUnderArrow under -> renderBrace dt ctx base "csub" under
     EUnder _ (EUnder _ base marker) under
       | Nothing <- braceAnnotationName under
       , Just brace <- braceAnnotationName marker ->
@@ -1377,6 +1379,10 @@ isBraceAnnotatedExp e =
     EOver _ _ over  -> braceAnnotationName over /= Nothing
     EUnder _ _ under -> braceAnnotationName under /= Nothing
     _               -> False
+
+isUnderArrow :: Exp -> Bool
+isUnderArrow (ESymbol TUnder s) = s `elem` ["←", "→", "↔"]
+isUnderArrow _                  = False
 
 braceAnnotationName :: Exp -> Maybe T.Text
 braceAnnotationName e =
