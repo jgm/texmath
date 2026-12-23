@@ -21,7 +21,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 module Text.TeXMath.Writers.TeX (writeTeX, writeTeXWith, addLaTeXEnvironment) where
 
 import Text.TeXMath.Types
-import Text.TeXMath.Unicode.ToTeX (getTeXMath)
+import Text.TeXMath.Unicode.ToTeX (getTeXMath, getSymbolType)
 import Text.TeXMath.Unicode.ToUnicode (fromUnicode)
 import qualified Text.TeXMath.Shared as S
 import qualified Data.Text as T
@@ -263,9 +263,7 @@ writeExp (EUnderover convertible b e1 e2) = do
       tellGroup (writeExp e2)
     Nothing
       | isOperator b -> do
-          (if isFancy b then tellGroup else id) $
-            (if convertible then local setConvertible else id) $ writeExp b
-          unless convertible $ tell [ControlSeq "\\limits"]
+          writeLimitsBase convertible b
           tell [Token '_']
           tellGroup (checkSubstack e1)
           tell [Token '^']
@@ -395,9 +393,7 @@ writeScript pos convertible b e1 = do
             tellGroup (writeExp b)
        Nothing
          | isOperator b -> do
-            (if isFancy b then tellGroup else id) $
-              (if convertible then local setConvertible else id) $ writeExp b
-            unless convertible $ tell [ControlSeq "\\limits"]
+            writeLimitsBase convertible b
             tell [Token $ case pos of { Over -> '^'; Under -> '_' }]
             tellGroup (checkSubstack e1)
          | case pos of {Over -> True; _ -> False}
@@ -412,6 +408,27 @@ writeScript pos convertible b e1 = do
                   Under  -> tell [ControlSeq "\\underset"]
              tellGroup (writeExp e1)
              tellGroup (writeExp b)
+
+-- | Write the base of an operator with scripts, followed by
+-- @\\limits@ unless the limits are convertible.  TeX only accepts
+-- @\\limits@ after a math operator, so a symbol that is classed
+-- as an operator but is not one in TeX (e.g. an arrow) is wrapped
+-- in @\\mathop@.
+writeLimitsBase :: Bool -> Exp -> Math ()
+writeLimitsBase convertible b = do
+  let wrap
+        | not convertible && needsMathop b
+                    = \m -> tell [ControlSeq "\\mathop"] >> tellGroup m
+        | isFancy b = tellGroup
+        | otherwise = id
+  wrap $ (if convertible then local setConvertible else id) $ writeExp b
+  unless convertible $ tell [ControlSeq "\\limits"]
+ where
+  needsMathop (ESymbol Op s) =
+    case T.unpack s of
+      [c] -> getSymbolType c /= Op
+      _   -> False  -- already written as \\mathop or \\operatorname
+  needsMathop _ = False
 
 -- Replace an array with a substack if appropriate.
 checkSubstack :: Exp -> Math ()
