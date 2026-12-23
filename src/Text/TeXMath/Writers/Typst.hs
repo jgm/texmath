@@ -250,6 +250,10 @@ writeExp (EUnder convertible b e1) =
     ESymbol TUnder "\817" -> "underline(" <> writeExp b <> ")"
     ESymbol TUnder "\9183" -> "underbrace(" <> writeExp b <> ")"
     ESymbol TUnder "\9141" -> "underbracket(" <> writeExp b <> ")"
+    -- typst stretches the combining arrows and puts them below the base
+    ESymbol TUnder "\8592" -> "accent(" <> writeExp b <> ", \8430)"
+    ESymbol TUnder "\8594" -> "accent(" <> writeExp b <> ", \8431)"
+    ESymbol TUnder "\8596" -> "accent(" <> writeExp b <> ", \845)"
     _ -> writeUnderOver convertible b (Just e1) Nothing
 writeExp (EUnderover convertible b e1 e2) =
   case (e1, e2) of

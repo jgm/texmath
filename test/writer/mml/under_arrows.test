@@ -1,0 +1,29 @@
+<<< tex
+\underleftarrow{AB}+\underrightarrow{x}+\underleftrightarrow{a+b}
+>>> mml
+<?xml version='1.0' ?>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow>
+    <munder>
+      <mrow>
+        <mi>A</mi>
+        <mi>B</mi>
+      </mrow>
+      <mo accent="true">←</mo>
+    </munder>
+    <mo>+</mo>
+    <munder>
+      <mi>x</mi>
+      <mo accent="true">→</mo>
+    </munder>
+    <mo>+</mo>
+    <munder>
+      <mrow>
+        <mi>a</mi>
+        <mo>+</mo>
+        <mi>b</mi>
+      </mrow>
+      <mo accent="true">↔</mo>
+    </munder>
+  </mrow>
+</math>
