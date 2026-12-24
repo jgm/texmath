@@ -1,0 +1,7 @@
+<<< tex
+\begin{cases}
+mx + ny = d\\
+m'x + n'y = d'.
+\end{cases}
+>>> typst
+cases(delim: "{", m x + n y = d, m' x + n' y = d' .)

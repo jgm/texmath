@@ -346,7 +346,8 @@ writeExp (EDelimited "\x2223" "\x2223" [Right (EArray _aligns rows)]) =
   "mat(delim: \"|\", " <> mkArray rows <> ")"
 writeExp (EDelimited "\x2225" "\x2225" [Right (EArray _aligns rows)]) =
   "mat(delim: \"\x2016\", " <> mkArray rows <> ")"
-writeExp (EDelimited op "" [Right (EArray [AlignLeft, AlignLeft] rows)]) =
+writeExp (EDelimited op "" [Right (EArray (AlignLeft : xs) rows)])
+  | all (== AlignLeft) xs =
   "cases" <> inParens("delim: " <> inQuotes op <> mconcat (map toCase rows))
    where toCase = (", " <>) . T.intercalate " & " . map writeExps
 writeExp (EDelimited open close es)
