@@ -49,7 +49,7 @@ main = do
            [ testGroup "roundtrip"
              [ testGroup "tex" $ map (toRoundtripTest "tex") roundtripTests
              , testGroup "mml" $ map (toRoundtripTest "mml") roundtripTests
-             , testGroup "mml" $ map (toRoundtripTest "omml") roundtripTests
+             , testGroup "omml" $ map (toRoundtripTest "omml") roundtripTests
              ]
            ]
          else
