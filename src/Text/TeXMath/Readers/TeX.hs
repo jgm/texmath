@@ -221,7 +221,8 @@ expr = do
   -- ctrlseq attempts with a one-character test on most input
   optional (lookAhead (char '\\') *>
              (ctrlseq "displaystyle" <|> ctrlseq "textstyle" <|>
-              ctrlseq "scriptstyle" <|> ctrlseq "scriptscriptstyle"))
+              ctrlseq "scriptstyle" <|> ctrlseq "scriptscriptstyle") <*
+             skipMany verticalSkip)
   (a, convertible) <- try (braces operatorname) -- needed because macros add {}
                  <|> operatorname
                  <|> ((,False) <$> expr1)
@@ -357,7 +358,8 @@ genfrac _ = mzero
 
 substack :: Text -> TP Exp
 substack "\\substack" = do
-  formulas <- braces $ ignorable >> (manyExp expr) `sepEndBy` endLine
+  let row = skipMany rowSkip *> manyExp expr
+  formulas <- braces $ ignorable >> row `sepEndBy` endLine
   return $ EArray [AlignCenter] $ map (\x -> [[x]]) formulas
 substack _ = mzero
 
@@ -365,17 +367,36 @@ asGroup :: [Exp] -> Exp
 asGroup [x] = x
 asGroup xs = EGrouped xs
 
+-- Vertical skips have no counterpart in the math tree.  Ignore them
+-- between expressions, not in 'ignorable': in \\ \medskip [b] the
+-- brackets belong to the next row, not to the row separator.
+-- Like LaTeX's \vadjust, a skip also separates a following script
+-- from the preceding atom.
+verticalSkip :: TP String
+verticalSkip = lookAhead (char '\\') *>
+  (ctrlseq "smallskip" <|> ctrlseq "medskip" <|> ctrlseq "bigskip")
+
+-- Only discard \noalign material if it consists of vertical skips.
+-- Macro expansion can put braces around the \noalign or the skips.
+rowSkip :: TP ()
+rowSkip = void verticalSkip <|> noalignSkip
+  where noalignSkip = (ctrlseq "noalign" *> braces skips)
+                  <|> try (braces (ignorable *> noalignSkip))
+        skips = ignorable *> skipMany1 (void verticalSkip <|> braces skips)
+
 -- variant of many that is sensitive to \choose and other such commands
 manyExp' :: Bool -> TP Exp -> TP Exp
 manyExp' requireNonempty p = do
-  initial <- if requireNonempty
-                then many1 (notFollowedBy binomCmd >> p)
-                else many (notFollowedBy binomCmd >> p)
+  let term = p <* skipMany verticalSkip
+      beforeCmd = notFollowedBy binomCmd *> term
+  -- A run of skips alone also makes progress inside \left ... \right.
+  initial <- (skipMany1 verticalSkip *> many beforeCmd)
+         <|> (if requireNonempty then many1 else many) beforeCmd
   let withCmd :: Text -> TP Exp
       withCmd cmd =
          case M.lookup cmd binomCmds of
-              Just f  -> f <$> (asGroup <$> pure initial)
-                           <*> (asGroup <$> many p)
+              Just f  -> f (asGroup initial) . asGroup <$>
+                           (skipMany verticalSkip *> many term)
               Nothing -> fail $ "Unknown command " <> T.unpack cmd
   (binomCmd >>= withCmd) <|> return (asGroup initial)
 
@@ -497,14 +518,15 @@ endLineAMS = lexeme (try $ do
   return '\n') <|> ('\n' <$ ctrlseq "cr")
 
 arrayLine :: TP ArrayLine
-arrayLine =
+arrayLine = do
+  skipMany (hline <|> rowSkip)
   sepBy1
     (ignorable' *>
       (unGrouped <$>
         manyExp (try (notFollowedBy (('\n' <$ ctrlseq "end") <|> endLine)) *>
                    expr <* ignorable'))) (symbol "&")
-  where ignorable' = ignorable >> optional (try (ctrlseq "hline" >> ignorable'))
-  -- we don't represent the line, but it shouldn't crash parsing
+  where hline = void (ctrlseq "hline")
+        ignorable' = ignorable >> skipMany hline
 
 -- | Parse the rows of an array-like environment, separated by @sep@.
 -- A trailing row separator (e.g. @a \\\\ b \\\\@) doesn't create an

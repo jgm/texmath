@@ -1,0 +1,20 @@
+<<< tex
+\newcommand{\gap}{\noalign{\bigskip}}
+\newcommand{\spacebetween}{\medskip}
+\renewcommand{\smallskip}{s}
+\begin{array}{c}
+  \smallskip \\ \medskip \hline \gap
+  a \\ \medskip [b]
+\end{array}
+\substack{c\\\bigskip\noalign{\spacebetween}d}
+>>> native
+[ EArray
+    [ AlignCenter ]
+    [ [ [ EIdentifier "s" ] ]
+    , [ [ EIdentifier "a" ] ]
+    , [ [ ESymbol Open "[" , EIdentifier "b" , ESymbol Close "]" ] ]
+    ]
+, EArray
+    [ AlignCenter ]
+    [ [ [ EIdentifier "c" ] ] , [ [ EIdentifier "d" ] ] ]
+]
