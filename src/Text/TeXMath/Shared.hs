@@ -40,6 +40,7 @@ module Text.TeXMath.Shared
   , toPrimes
   , isRLSequence
   , combineStyles
+  , insertSpaceAroundMathOps
   ) where
 
 
@@ -51,6 +52,7 @@ import qualified Data.Text as T
 import Data.Maybe (fromMaybe)
 import Data.Ratio ((%))
 import Data.List (sort)
+import Data.Char (isSpace)
 import Text.Parsec (Parsec, parse, getInput, digit, char, many1, option)
 
 -- As we constuct from the bottom up, this situation can occur.
@@ -475,3 +477,44 @@ isRLSequence :: [Alignment] -> Bool
 isRLSequence [AlignRight, AlignLeft] = True
 isRLSequence (AlignRight : AlignLeft : as) = isRLSequence as
 isRLSequence _ = False
+
+-- | In e.g. n \log n, there should be a thin space before and after
+-- the 'log' operator. We ensure this in some formats (mathml, omml)
+-- by inserting thin spaces. See #325.
+insertSpaceAroundMathOps :: [Exp] -> [Exp]
+insertSpaceAroundMathOps es' = go es'
+ where
+  go [] = []
+  -- leave existing functionApplication and invisibleTimes
+  -- operators as they are:
+  go (e@(ESymbol _ "\x2062") : es@(e2:_)) | isMathOp Front e2
+    = e : thinSpace : go es
+  go (e : e1@(ESymbol _ "\x2061") : es) | isMathOp Back e =
+      e : e1 : thinSpace : go es
+  go (e : es@(x : _))
+    | isMathOp Front x
+    , not (hasOwnSpace e) =
+    e : thinSpace : go es
+  go (e : es@(ESymbol Open _ :_)) = e : go es
+  go (e : es@(EDelimited{}:_)) = e : go es
+  go (e : es@(_:_)) | isMathOp Back e = e : thinSpace : go es
+  go (e:es) = e : go es
+  isMathOp _ (EMathOperator{}) = True
+  isMathOp _ (ESub EMathOperator{} _) = True
+  isMathOp _ (EUnder _ EMathOperator{} _) = True
+  isMathOp _ (ESuper EMathOperator{} _) = True
+  isMathOp _ (EOver _ EMathOperator{} _) = True
+  isMathOp _ (ESubsup EMathOperator{} _ _)  = True
+  isMathOp _ (EUnderover _ EMathOperator{} _ _)  = True
+  isMathOp Front (EGrouped (e:_)) = isMathOp Front e
+  isMathOp _ _ = False
+  hasOwnSpace ESpace{} = True
+  hasOwnSpace (ESymbol Ord _) = False
+  hasOwnSpace (ESymbol _ _) = True
+  hasOwnSpace (EText _ t) = case T.unsnoc t of
+                              Just (_, c) -> isSpace c
+                              _ -> False
+  hasOwnSpace _ = False
+  thinSpace = ESpace 0.1667
+
+data MathOpPosition = Front | Back
