@@ -15,10 +15,9 @@
     <mtext mathvariant="normal">Inline, auto, normal line </mtext>
     <mfrac>
       <mrow>
-        <mrow>
-          <mi mathvariant="normal">sin</mi>
-          <mo>&#8289;</mo>
-        </mrow>
+        <mi mathvariant="normal">sin</mi>
+        <mo>&#8289;</mo>
+        <mspace width="0.167em" />
         <mi>θ</mi>
       </mrow>
       <mi>π</mi>

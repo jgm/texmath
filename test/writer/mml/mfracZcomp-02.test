@@ -15,10 +15,9 @@
     <mtext mathvariant="normal">Inline, display style, normal line </mtext>
     <mfrac>
       <mrow>
-        <mrow>
-          <mi mathvariant="normal">ln</mi>
-          <mo>&#8289;</mo>
-        </mrow>
+        <mi mathvariant="normal">ln</mi>
+        <mo>&#8289;</mo>
+        <mspace width="0.167em" />
         <mi>x</mi>
       </mrow>
       <mi>y</mi>

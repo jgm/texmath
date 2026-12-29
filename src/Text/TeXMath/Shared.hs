@@ -495,8 +495,6 @@ insertSpaceAroundMathOps es' = go es'
     | isMathOp Front x
     , not (hasOwnSpace e) =
     e : thinSpace : go es
-  go (e : es@(ESymbol Open _ :_)) = e : go es
-  go (e : es@(EDelimited{}:_)) = e : go es
   go (e : es@(_:_)) | isMathOp Back e = e : thinSpace : go es
   go (e:es) = e : go es
   isMathOp _ (EMathOperator{}) = True

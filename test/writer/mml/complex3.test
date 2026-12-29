@@ -7733,14 +7733,12 @@
             </mrow>
             <mo>+</mo>
             <mrow>
-              <mrow>
-                <mi mathvariant="normal">sin</mi>
-                <mo>&#8289;</mo>
-              </mrow>
-              <mrow>
-                <mi mathvariant="normal">cos</mi>
-                <mo>&#8289;</mo>
-              </mrow>
+              <mi mathvariant="normal">sin</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
+              <mi mathvariant="normal">cos</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mi>θ</mi>
             </mrow>
           </mrow>
@@ -7909,6 +7907,7 @@
                 <mi>∞</mi>
               </mrow>
             </munder>
+            <mspace width="0.167em" />
             <mrow>
               <mo stretchy="true" form="prefix">|</mo>
               <mrow>
@@ -9133,11 +9132,11 @@
                         </mrow>
                       </msup>
                       <mi>&#8290;</mi>
+                      <mspace width="0.167em" />
                       <mrow>
-                        <mrow>
-                          <mi mathvariant="normal">sin</mi>
-                          <mo>&#8289;</mo>
-                        </mrow>
+                        <mi mathvariant="normal">sin</mi>
+                        <mo>&#8289;</mo>
+                        <mspace width="0.167em" />
                         <mi>y</mi>
                       </mrow>
                       <mi>&#8290;</mi>
@@ -9192,10 +9191,9 @@
           </mrow>
           <mo>=</mo>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">sin</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">sin</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mi>x</mi>
           </mrow>
         </mrow>
@@ -10383,11 +10381,11 @@
                 </mrow>
               </msup>
               <mi>&#8290;</mi>
+              <mspace width="0.167em" />
               <mrow>
-                <mrow>
-                  <mi mathvariant="normal">cos</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">cos</mi>
+                <mo>&#8289;</mo>
+                <mspace width="0.167em" />
                 <mrow>
                   <mfrac>
                     <mn>1</mn>
@@ -10435,11 +10433,11 @@
           <mrow>
             <mn>2</mn>
             <mi>&#8290;</mi>
+            <mspace width="0.167em" />
             <mrow>
-              <mrow>
-                <mi mathvariant="normal">tan</mi>
-                <mo>&#8289;</mo>
-              </mrow>
+              <mi mathvariant="normal">tan</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mrow>
                 <mo stretchy="true" form="prefix">(</mo>
                 <mrow>
@@ -11363,10 +11361,9 @@
           <mtr>
             <mtd columnalign="center" style="text-align: center">
               <mrow>
-                <mrow>
-                  <mi mathvariant="normal">sin</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">sin</mi>
+                <mo>&#8289;</mo>
+                <mspace width="0.167em" />
                 <mi>θ</mi>
               </mrow>
             </mtd>
@@ -11374,10 +11371,9 @@
           <mtr>
             <mtd columnalign="center" style="text-align: center">
               <mrow>
-                <mrow>
-                  <mi mathvariant="normal">cos</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">cos</mi>
+                <mo>&#8289;</mo>
+                <mspace width="0.167em" />
                 <mi>γ</mi>
               </mrow>
             </mtd>
@@ -11509,10 +11505,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mrow>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">∇×</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">∇×</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mi>F</mi>
           </mrow>
           <mo>=</mo>
@@ -11524,10 +11519,9 @@
     <mtr>
       <mtd columnalign="center" style="text-align: center">
         <mrow>
-          <mrow>
-            <mi mathvariant="normal">∇·</mi>
-            <mo>&#8289;</mo>
-          </mrow>
+          <mi mathvariant="normal">∇·</mi>
+          <mo>&#8289;</mo>
+          <mspace width="0.167em" />
           <mi>F</mi>
         </mrow>
       </mtd>
@@ -11537,10 +11531,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mrow>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">∇·∇</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">∇·∇</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mi>F</mi>
           </mrow>
           <mo>=</mo>
@@ -11565,10 +11558,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mrow>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">∇×</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">∇×</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mrow>
               <mo stretchy="false" form="prefix">(</mo>
               <mrow>
@@ -11632,10 +11624,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mrow>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">∇×</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">∇×</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mrow>
               <mo stretchy="false" form="prefix">(</mo>
               <mrow>
@@ -12223,10 +12214,9 @@
                 <mrow>
                   <mo stretchy="true" form="prefix">(</mo>
                   <mrow>
-                    <mrow>
-                      <mi mathvariant="normal">arccos</mi>
-                      <mo>&#8289;</mo>
-                    </mrow>
+                    <mi mathvariant="normal">arccos</mi>
+                    <mo>&#8289;</mo>
+                    <mspace width="0.167em" />
                     <mrow>
                       <mfrac>
                         <mn>1</mn>
@@ -12276,10 +12266,9 @@
                 <mrow>
                   <mo stretchy="true" form="prefix">(</mo>
                   <mrow>
-                    <mrow>
-                      <mi mathvariant="normal">arccos</mi>
-                      <mo>&#8289;</mo>
-                    </mrow>
+                    <mi mathvariant="normal">arccos</mi>
+                    <mo>&#8289;</mo>
+                    <mspace width="0.167em" />
                     <mrow>
                       <mfrac>
                         <mn>1</mn>
@@ -12350,10 +12339,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mrow>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">det</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">det</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mrow>
               <mo stretchy="true" form="prefix">(</mo>
               <mtable>
@@ -12461,10 +12449,9 @@
                 <mtr>
                   <mtd columnalign="center" style="text-align: center">
                     <mrow>
-                      <mrow>
-                        <mi mathvariant="normal">cos</mi>
-                        <mo>&#8289;</mo>
-                      </mrow>
+                      <mi mathvariant="normal">cos</mi>
+                      <mo>&#8289;</mo>
+                      <mspace width="0.167em" />
                       <mi>θ</mi>
                     </mrow>
                   </mtd>
@@ -12472,10 +12459,9 @@
                     <mrow>
                       <mo>−</mo>
                       <mrow>
-                        <mrow>
-                          <mi mathvariant="normal">sin</mi>
-                          <mo>&#8289;</mo>
-                        </mrow>
+                        <mi mathvariant="normal">sin</mi>
+                        <mo>&#8289;</mo>
+                        <mspace width="0.167em" />
                         <mi>θ</mi>
                       </mrow>
                     </mrow>
@@ -12484,19 +12470,17 @@
                 <mtr>
                   <mtd columnalign="center" style="text-align: center">
                     <mrow>
-                      <mrow>
-                        <mi mathvariant="normal">sin</mi>
-                        <mo>&#8289;</mo>
-                      </mrow>
+                      <mi mathvariant="normal">sin</mi>
+                      <mo>&#8289;</mo>
+                      <mspace width="0.167em" />
                       <mi>θ</mi>
                     </mrow>
                   </mtd>
                   <mtd columnalign="center" style="text-align: center">
                     <mrow>
-                      <mrow>
-                        <mi mathvariant="normal">cos</mi>
-                        <mo>&#8289;</mo>
-                      </mrow>
+                      <mi mathvariant="normal">cos</mi>
+                      <mo>&#8289;</mo>
+                      <mspace width="0.167em" />
                       <mi>θ</mi>
                     </mrow>
                   </mtd>
@@ -12511,19 +12495,17 @@
                 <mtr>
                   <mtd columnalign="center" style="text-align: center">
                     <mrow>
-                      <mrow>
-                        <mi mathvariant="normal">cos</mi>
-                        <mo>&#8289;</mo>
-                      </mrow>
+                      <mi mathvariant="normal">cos</mi>
+                      <mo>&#8289;</mo>
+                      <mspace width="0.167em" />
                       <mi>θ</mi>
                     </mrow>
                   </mtd>
                   <mtd columnalign="center" style="text-align: center">
                     <mrow>
-                      <mrow>
-                        <mi mathvariant="normal">sin</mi>
-                        <mo>&#8289;</mo>
-                      </mrow>
+                      <mi mathvariant="normal">sin</mi>
+                      <mo>&#8289;</mo>
+                      <mspace width="0.167em" />
                       <mi>θ</mi>
                     </mrow>
                   </mtd>
@@ -12533,20 +12515,18 @@
                     <mrow>
                       <mo>−</mo>
                       <mrow>
-                        <mrow>
-                          <mi mathvariant="normal">sin</mi>
-                          <mo>&#8289;</mo>
-                        </mrow>
+                        <mi mathvariant="normal">sin</mi>
+                        <mo>&#8289;</mo>
+                        <mspace width="0.167em" />
                         <mi>θ</mi>
                       </mrow>
                     </mrow>
                   </mtd>
                   <mtd columnalign="center" style="text-align: center">
                     <mrow>
-                      <mrow>
-                        <mi mathvariant="normal">cos</mi>
-                        <mo>&#8289;</mo>
-                      </mrow>
+                      <mi mathvariant="normal">cos</mi>
+                      <mo>&#8289;</mo>
+                      <mspace width="0.167em" />
                       <mi>θ</mi>
                     </mrow>
                   </mtd>
@@ -12693,10 +12673,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mrow>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">det</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">det</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mrow>
               <mo stretchy="true" form="prefix">(</mo>
               <mtable>
@@ -12860,6 +12839,7 @@
                 <mn>0</mn>
               </mrow>
             </munder>
+            <mspace width="0.167em" />
             <mfrac>
               <mrow>
                 <mo stretchy="true" form="infix">∥</mo>
@@ -13223,6 +13203,7 @@
                 <mn>1</mn>
               </mrow>
             </munder>
+            <mspace width="0.167em" />
             <mrow>
               <munderover>
                 <mo>∑</mo>
@@ -13276,6 +13257,7 @@
                 <mn>0</mn>
               </mrow>
             </munder>
+            <mspace width="0.167em" />
             <mrow>
               <munderover>
                 <mo>∑</mo>
@@ -13353,6 +13335,7 @@
                 <mi>∞</mi>
               </mrow>
             </munder>
+            <mspace width="0.167em" />
             <mrow>
               <mfrac>
                 <mrow>
@@ -13659,11 +13642,11 @@
                 <mn>0</mn>
               </mrow>
             </munder>
+            <mspace width="0.167em" />
             <mrow>
-              <mrow>
-                <mi mathvariant="normal">sin</mi>
-                <mo>&#8289;</mo>
-              </mrow>
+              <mi mathvariant="normal">sin</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mrow>
                 <mo stretchy="true" form="prefix">(</mo>
                 <mfrac>
@@ -13874,10 +13857,9 @@
             <mrow>
               <mo stretchy="true" form="prefix">(</mo>
               <mrow>
-                <mrow>
-                  <mi mathvariant="normal">max</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">max</mi>
+                <mo>&#8289;</mo>
+                <mspace width="0.167em" />
                 <mrow>
                   <mo stretchy="true" form="prefix">{</mo>
                   <mrow>
@@ -14040,15 +14022,14 @@
                 </msup>
               </mrow>
             </munder>
+            <mspace width="0.167em" />
             <mrow>
               <msub>
-                <mrow>
-                  <mi mathvariant="normal">log</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">log</mi>
                 <mi>a</mi>
               </msub>
               <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mrow>
                 <mo stretchy="true" form="prefix">[</mo>
                 <mrow>
@@ -14106,15 +14087,14 @@
                 </msup>
               </mrow>
             </munder>
+            <mspace width="0.167em" />
             <mrow>
               <msub>
-                <mrow>
-                  <mi mathvariant="normal">log</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">log</mi>
                 <mi>a</mi>
               </msub>
               <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mrow>
                 <mo stretchy="true" form="prefix">[</mo>
                 <mrow>
@@ -14183,10 +14163,9 @@
           </mrow>
           <mo>=</mo>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">exp</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">exp</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mrow>
               <mo stretchy="true" form="prefix">(</mo>
               <mrow>
@@ -14248,10 +14227,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mrow>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">Aut</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">Aut</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mrow>
               <mo stretchy="false" form="prefix">(</mo>
               <mi mathvariant="bold-italic">𝑰</mi>
@@ -14364,10 +14342,9 @@
           <mtext mathvariant="normal">  </mtext>
           <mrow>
             <mrow>
-              <mrow>
-                <mi mathvariant="normal">tan</mi>
-                <mo>&#8289;</mo>
-              </mrow>
+              <mi mathvariant="normal">tan</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mi>θ</mi>
             </mrow>
             <mo>=</mo>
@@ -14413,10 +14390,9 @@
                   <mn>2</mn>
                   <mo>+</mo>
                   <mrow>
-                    <mrow>
-                      <mi mathvariant="normal">sin</mi>
-                      <mo>&#8289;</mo>
-                    </mrow>
+                    <mi mathvariant="normal">sin</mi>
+                    <mo>&#8289;</mo>
+                    <mspace width="0.167em" />
                     <mi>t</mi>
                   </mrow>
                 </mrow>
@@ -14425,11 +14401,11 @@
               <mi>&#8290;</mi>
               <mn>10</mn>
               <mi>&#8290;</mi>
+              <mspace width="0.167em" />
               <mrow>
-                <mrow>
-                  <mi mathvariant="normal">cos</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">cos</mi>
+                <mo>&#8289;</mo>
+                <mspace width="0.167em" />
                 <mi>t</mi>
               </mrow>
             </mrow>
@@ -14441,10 +14417,9 @@
                   <mn>2</mn>
                   <mo>+</mo>
                   <mrow>
-                    <mrow>
-                      <mi mathvariant="normal">cos</mi>
-                      <mo>&#8289;</mo>
-                    </mrow>
+                    <mi mathvariant="normal">cos</mi>
+                    <mo>&#8289;</mo>
+                    <mspace width="0.167em" />
                     <mi>t</mi>
                   </mrow>
                 </mrow>
@@ -14453,11 +14428,11 @@
               <mi>&#8290;</mi>
               <mn>10</mn>
               <mi>&#8290;</mi>
+              <mspace width="0.167em" />
               <mrow>
-                <mrow>
-                  <mi mathvariant="normal">sin</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">sin</mi>
+                <mo>&#8289;</mo>
+                <mspace width="0.167em" />
                 <mi>t</mi>
               </mrow>
             </mrow>
@@ -14465,11 +14440,11 @@
             <mrow>
               <mn>3</mn>
               <mi>&#8290;</mi>
+              <mspace width="0.167em" />
               <mrow>
-                <mrow>
-                  <mi mathvariant="normal">sin</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">sin</mi>
+                <mo>&#8289;</mo>
+                <mspace width="0.167em" />
                 <mrow>
                   <mn>3</mn>
                   <mi>&#8290;</mi>
@@ -15054,10 +15029,9 @@
     <mtr>
       <mtd columnalign="center" style="text-align: center">
         <mrow>
-          <mrow>
-            <mi mathvariant="normal">mod</mi>
-            <mo>&#8289;</mo>
-          </mrow>
+          <mi mathvariant="normal">mod</mi>
+          <mo>&#8289;</mo>
+          <mspace width="0.167em" />
           <mi>a</mi>
         </mrow>
       </mtd>
@@ -15068,10 +15042,10 @@
         <mrow>
           <mrow>
             <mn>5</mn>
-            <mrow>
-              <mi mathvariant="normal">mod</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mspace width="0.167em" />
+            <mi mathvariant="normal">mod</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mn>3</mn>
           </mrow>
           <mo>=</mo>
@@ -15093,10 +15067,10 @@
                 <mo stretchy="false" form="postfix">)</mo>
               </mrow>
             </mrow>
-            <mrow>
-              <mi mathvariant="normal">mod</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mspace width="0.167em" />
+            <mi mathvariant="normal">mod</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mn>3</mn>
           </mrow>
           <mo>=</mo>
@@ -15125,10 +15099,9 @@
           <mrow>
             <mo stretchy="true" form="prefix">(</mo>
             <mrow>
-              <mrow>
-                <mi mathvariant="normal">mod</mi>
-                <mo>&#8289;</mo>
-              </mrow>
+              <mi mathvariant="normal">mod</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mn>13</mn>
             </mrow>
             <mo stretchy="true" form="postfix">)</mo>
@@ -15156,10 +15129,10 @@
               <mi>/</mi>
               <mn>5</mn>
             </mrow>
-            <mrow>
-              <mi mathvariant="normal">mod</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mspace width="0.167em" />
+            <mi mathvariant="normal">mod</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mn>7</mn>
           </mrow>
           <mo>=</mo>
@@ -15206,10 +15179,10 @@
                 <mo stretchy="true" form="postfix">)</mo>
               </mrow>
             </mrow>
-            <mrow>
-              <mi mathvariant="normal">mod</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mspace width="0.167em" />
+            <mi mathvariant="normal">mod</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mn>3</mn>
           </mrow>
           <mo>=</mo>
@@ -15374,10 +15347,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mrow>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">Pr</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">Pr</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mrow>
               <mo stretchy="false" form="prefix">(</mo>
               <mrow>
@@ -15419,10 +15391,9 @@
             <mi>k</mi>
             <mo>=</mo>
             <mrow>
-              <mrow>
-                <mi mathvariant="normal">max</mi>
-                <mo>&#8289;</mo>
-              </mrow>
+              <mi mathvariant="normal">max</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mrow>
                 <mo stretchy="true" form="prefix">{</mo>
                 <mrow>
@@ -15493,6 +15464,7 @@
                 <mi>a</mi>
               </mrow>
             </munder>
+            <mspace width="0.167em" />
             <mfrac>
               <mrow>
                 <mrow>
@@ -16377,11 +16349,11 @@
               <mrow>
                 <mn>13</mn>
                 <mi>&#8290;</mi>
+                <mspace width="0.167em" />
                 <mrow>
-                  <mrow>
-                    <mi mathvariant="normal">cos</mi>
-                    <mo>&#8289;</mo>
-                  </mrow>
+                  <mi mathvariant="normal">cos</mi>
+                  <mo>&#8289;</mo>
+                  <mspace width="0.167em" />
                   <mi>x</mi>
                 </mrow>
               </mrow>
@@ -16403,13 +16375,11 @@
                       <mn>9</mn>
                       <mrow>
                         <msup>
-                          <mrow>
-                            <mi mathvariant="normal">cos</mi>
-                            <mo>&#8289;</mo>
-                          </mrow>
+                          <mi mathvariant="normal">cos</mi>
                           <mn>2</mn>
                         </msup>
                         <mo>&#8289;</mo>
+                        <mspace width="0.167em" />
                         <mi>x</mi>
                       </mrow>
                     </mfrac>
@@ -16418,19 +16388,18 @@
                       <mfrac>
                         <mn>60</mn>
                         <mrow>
-                          <mrow>
-                            <mi mathvariant="normal">cos</mi>
-                            <mo>&#8289;</mo>
-                          </mrow>
+                          <mi mathvariant="normal">cos</mi>
+                          <mo>&#8289;</mo>
+                          <mspace width="0.167em" />
                           <mi>x</mi>
                         </mrow>
                       </mfrac>
                       <mi>&#8290;</mi>
+                      <mspace width="0.167em" />
                       <mrow>
-                        <mrow>
-                          <mi mathvariant="normal">sin</mi>
-                          <mo>&#8289;</mo>
-                        </mrow>
+                        <mi mathvariant="normal">sin</mi>
+                        <mo>&#8289;</mo>
+                        <mspace width="0.167em" />
                         <mrow>
                           <mo stretchy="true" form="prefix">(</mo>
                           <mrow>
@@ -16467,10 +16436,9 @@
               <mo stretchy="true" form="prefix">∫</mo>
               <mrow>
                 <mrow>
-                  <mrow>
-                    <mi mathvariant="normal">cos</mi>
-                    <mo>&#8289;</mo>
-                  </mrow>
+                  <mi mathvariant="normal">cos</mi>
+                  <mo>&#8289;</mo>
+                  <mspace width="0.167em" />
                   <mrow>
                     <mo stretchy="false" form="prefix">(</mo>
                     <mrow>
@@ -16482,11 +16450,11 @@
                   </mrow>
                 </mrow>
                 <mi>&#8290;</mi>
+                <mspace width="0.167em" />
                 <mrow>
-                  <mrow>
-                    <mi mathvariant="normal">sin</mi>
-                    <mo>&#8289;</mo>
-                  </mrow>
+                  <mi mathvariant="normal">sin</mi>
+                  <mo>&#8289;</mo>
+                  <mspace width="0.167em" />
                   <mrow>
                     <mo stretchy="false" form="prefix">(</mo>
                     <mrow>
@@ -16510,10 +16478,9 @@
                 <mrow>
                   <mo>−</mo>
                   <mrow>
-                    <mrow>
-                      <mi mathvariant="normal">cos</mi>
-                      <mo>&#8289;</mo>
-                    </mrow>
+                    <mi mathvariant="normal">cos</mi>
+                    <mo>&#8289;</mo>
+                    <mspace width="0.167em" />
                     <mrow>
                       <mrow>
                         <mo stretchy="false" form="prefix">(</mo>
@@ -16548,10 +16515,9 @@
                 <mrow>
                   <mo>−</mo>
                   <mrow>
-                    <mrow>
-                      <mi mathvariant="normal">cos</mi>
-                      <mo>&#8289;</mo>
-                    </mrow>
+                    <mi mathvariant="normal">cos</mi>
+                    <mo>&#8289;</mo>
+                    <mspace width="0.167em" />
                     <mrow>
                       <mrow>
                         <mo stretchy="false" form="prefix">(</mo>
@@ -16621,6 +16587,7 @@
                 <mn>2</mn>
               </mrow>
             </munder>
+            <mspace width="0.167em" />
             <mrow>
               <mo stretchy="true" form="prefix">(</mo>
               <mrow>
@@ -16708,11 +16675,11 @@
                 <mi>ⅆ</mi>
                 <mi>n</mi>
               </msup>
+              <mspace width="0.167em" />
               <mrow>
-                <mrow>
-                  <mi mathvariant="normal">sin</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">sin</mi>
+                <mo>&#8289;</mo>
+                <mspace width="0.167em" />
                 <mi>x</mi>
               </mrow>
             </mrow>
@@ -16808,11 +16775,11 @@
               <mrow>
                 <mn>13</mn>
                 <mi>&#8290;</mi>
+                <mspace width="0.167em" />
                 <mrow>
-                  <mrow>
-                    <mi mathvariant="normal">cos</mi>
-                    <mo>&#8289;</mo>
-                  </mrow>
+                  <mi mathvariant="normal">cos</mi>
+                  <mo>&#8289;</mo>
+                  <mspace width="0.167em" />
                   <mi>x</mi>
                 </mrow>
               </mrow>
@@ -16834,13 +16801,11 @@
                       <mn>9</mn>
                       <mrow>
                         <msup>
-                          <mrow>
-                            <mi mathvariant="normal">cos</mi>
-                            <mo>&#8289;</mo>
-                          </mrow>
+                          <mi mathvariant="normal">cos</mi>
                           <mn>2</mn>
                         </msup>
                         <mo>&#8289;</mo>
+                        <mspace width="0.167em" />
                         <mi>x</mi>
                       </mrow>
                     </mfrac>
@@ -16849,19 +16814,18 @@
                       <mfrac>
                         <mn>60</mn>
                         <mrow>
-                          <mrow>
-                            <mi mathvariant="normal">cos</mi>
-                            <mo>&#8289;</mo>
-                          </mrow>
+                          <mi mathvariant="normal">cos</mi>
+                          <mo>&#8289;</mo>
+                          <mspace width="0.167em" />
                           <mi>x</mi>
                         </mrow>
                       </mfrac>
                       <mi>&#8290;</mi>
+                      <mspace width="0.167em" />
                       <mrow>
-                        <mrow>
-                          <mi mathvariant="normal">sin</mi>
-                          <mo>&#8289;</mo>
-                        </mrow>
+                        <mi mathvariant="normal">sin</mi>
+                        <mo>&#8289;</mo>
+                        <mspace width="0.167em" />
                         <mrow>
                           <mo stretchy="true" form="prefix">(</mo>
                           <mrow>
@@ -16975,10 +16939,9 @@
             <mrow>
               <mo stretchy="true" form="prefix">(</mo>
               <mrow>
-                <mrow>
-                  <mi mathvariant="normal">∇×</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">∇×</mi>
+                <mo>&#8289;</mo>
+                <mspace width="0.167em" />
                 <mi mathvariant="bold-italic">𝑭</mi>
               </mrow>
               <mo stretchy="true" form="postfix">)</mo>
@@ -17189,10 +17152,9 @@
                   </mtd>
                   <mtd columnalign="center" style="text-align: center">
                     <mrow>
-                      <mrow>
-                        <mi mathvariant="normal">sin</mi>
-                        <mo>&#8289;</mo>
-                      </mrow>
+                      <mi mathvariant="normal">sin</mi>
+                      <mo>&#8289;</mo>
+                      <mspace width="0.167em" />
                       <mi>θ</mi>
                     </mrow>
                   </mtd>
@@ -17392,10 +17354,9 @@
             <mtr>
               <mtd columnalign="center" style="text-align: center">
                 <mrow>
-                  <mrow>
-                    <mi mathvariant="normal">sin</mi>
-                    <mo>&#8289;</mo>
-                  </mrow>
+                  <mi mathvariant="normal">sin</mi>
+                  <mo>&#8289;</mo>
+                  <mspace width="0.167em" />
                   <mi>θ</mi>
                 </mrow>
               </mtd>
@@ -17502,13 +17463,11 @@
           <mrow>
             <mrow>
               <msup>
-                <mrow>
-                  <mi mathvariant="normal">sin</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">sin</mi>
                 <mn>3</mn>
               </msup>
               <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <msup>
                 <mi>x</mi>
                 <mn>2</mn>
@@ -17517,28 +17476,26 @@
             <mo>+</mo>
             <mrow>
               <mrow>
-                <mrow>
-                  <mi mathvariant="normal">sin</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">sin</mi>
+                <mo>&#8289;</mo>
+                <mspace width="0.167em" />
                 <msup>
                   <mi>x</mi>
                   <mn>2</mn>
                 </msup>
               </mrow>
               <mi>&#8290;</mi>
+              <mspace width="0.167em" />
               <mrow>
-                <mrow>
-                  <mi mathvariant="normal">sin</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">sin</mi>
+                <mo>&#8289;</mo>
+                <mspace width="0.167em" />
                 <mrow>
                   <mo stretchy="true" form="prefix">(</mo>
                   <mrow>
-                    <mrow>
-                      <mi mathvariant="normal">sin</mi>
-                      <mo>&#8289;</mo>
-                    </mrow>
+                    <mi mathvariant="normal">sin</mi>
+                    <mo>&#8289;</mo>
+                    <mspace width="0.167em" />
                     <msup>
                       <mi>x</mi>
                       <mn>2</mn>
@@ -18342,16 +18299,14 @@
               <mo stretchy="false" form="prefix">(</mo>
               <mrow>
                 <msup>
-                  <mrow>
-                    <mi mathvariant="normal">csc</mi>
-                    <mo>&#8289;</mo>
-                  </mrow>
+                  <mi mathvariant="normal">csc</mi>
                   <mrow>
                     <mo>−</mo>
                     <mn>1</mn>
                   </mrow>
                 </msup>
                 <mo>&#8289;</mo>
+                <mspace width="0.167em" />
                 <mi>x</mi>
               </mrow>
               <mo stretchy="false" form="postfix">)</mo>
@@ -18392,16 +18347,14 @@
           <mrow>
             <mrow>
               <msup>
-                <mrow>
-                  <mi mathvariant="normal">tanh</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">tanh</mi>
                 <mrow>
                   <mo>−</mo>
                   <mn>1</mn>
                 </mrow>
               </msup>
               <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mi>x</mi>
             </mrow>
             <mo>=</mo>
@@ -18411,11 +18364,11 @@
                 <mn>2</mn>
               </mfrac>
               <mi>&#8290;</mi>
+              <mspace width="0.167em" />
               <mrow>
-                <mrow>
-                  <mi mathvariant="normal">ln</mi>
-                  <mo>&#8289;</mo>
-                </mrow>
+                <mi mathvariant="normal">ln</mi>
+                <mo>&#8289;</mo>
+                <mspace width="0.167em" />
                 <mrow>
                   <mo stretchy="true" form="prefix">(</mo>
                   <mfrac>
@@ -18817,15 +18770,15 @@
       <mtd columnalign="center" style="text-align: center">
         <mrow>
           <mi>x</mi>
-          <mrow>
-            <mi mathvariant="normal">≰⃥</mi>
-            <mo>&#8289;</mo>
-          </mrow>
+          <mspace width="0.167em" />
+          <mi mathvariant="normal">≰⃥</mi>
+          <mo>&#8289;</mo>
+          <mspace width="0.167em" />
           <mi>y</mi>
-          <mrow>
-            <mi mathvariant="normal">≰⃥</mi>
-            <mo>&#8289;</mo>
-          </mrow>
+          <mspace width="0.167em" />
+          <mi mathvariant="normal">≰⃥</mi>
+          <mo>&#8289;</mo>
+          <mspace width="0.167em" />
           <mi>z</mi>
         </mrow>
       </mtd>
@@ -18838,6 +18791,7 @@
             <mi mathvariant="normal">lim</mi>
             <mo accent="true">¯</mo>
           </mover>
+          <mspace width="0.167em" />
           <mi>x</mi>
         </mrow>
       </mtd>
@@ -18850,6 +18804,7 @@
             <mi mathvariant="normal">lim</mi>
             <mo accent="true">̲</mo>
           </munder>
+          <mspace width="0.167em" />
           <mi>x</mi>
         </mrow>
       </mtd>
@@ -18862,6 +18817,7 @@
             <mi mathvariant="normal">lim</mi>
             <mo accent="true">→</mo>
           </munder>
+          <mspace width="0.167em" />
           <mi>x</mi>
         </mrow>
       </mtd>
@@ -18874,6 +18830,7 @@
             <mi mathvariant="normal">lim</mi>
             <mo accent="true">←</mo>
           </munder>
+          <mspace width="0.167em" />
           <mi>x</mi>
         </mrow>
       </mtd>
@@ -19719,10 +19676,9 @@
           <mo stretchy="true" form="prefix">(</mo>
           <mfrac>
             <mrow>
-              <mrow>
-                <mi mathvariant="normal">sin</mi>
-                <mo>&#8289;</mo>
-              </mrow>
+              <mi mathvariant="normal">sin</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mi>θ</mi>
             </mrow>
             <mi>M</mi>
@@ -19738,10 +19694,9 @@
           <mo stretchy="true" form="prefix">(</mo>
           <mfrac>
             <mrow>
-              <mrow>
-                <mi mathvariant="normal">sin</mi>
-                <mo>&#8289;</mo>
-              </mrow>
+              <mi mathvariant="normal">sin</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mi>θ</mi>
             </mrow>
             <mi>M</mi>
@@ -19757,10 +19712,9 @@
           <mo stretchy="true" form="prefix">(</mo>
           <mfrac>
             <mrow>
-              <mrow>
-                <mi mathvariant="normal">sin</mi>
-                <mo>&#8289;</mo>
-              </mrow>
+              <mi mathvariant="normal">sin</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mi>θ</mi>
             </mrow>
             <mi>M</mi>
@@ -19776,10 +19730,9 @@
           <mo stretchy="true" form="prefix">(</mo>
           <mfrac>
             <mrow>
-              <mrow>
-                <mi mathvariant="normal">sin</mi>
-                <mo>&#8289;</mo>
-              </mrow>
+              <mi mathvariant="normal">sin</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mi>θ</mi>
             </mrow>
             <mi>M</mi>
@@ -19795,10 +19748,9 @@
           <mo stretchy="true" form="prefix">(</mo>
           <mfrac>
             <mrow>
-              <mrow>
-                <mi mathvariant="normal">sin</mi>
-                <mo>&#8289;</mo>
-              </mrow>
+              <mi mathvariant="normal">sin</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mi>θ</mi>
             </mrow>
             <mi>M</mi>
@@ -19814,10 +19766,9 @@
           <mo stretchy="true" form="prefix">(</mo>
           <mfrac>
             <mrow>
-              <mrow>
-                <mi mathvariant="normal">sin</mi>
-                <mo>&#8289;</mo>
-              </mrow>
+              <mi mathvariant="normal">sin</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mi>θ</mi>
             </mrow>
             <mi>M</mi>
@@ -19833,10 +19784,9 @@
           <mo stretchy="true" form="prefix">(</mo>
           <mfrac>
             <mrow>
-              <mrow>
-                <mi mathvariant="normal">sin</mi>
-                <mo>&#8289;</mo>
-              </mrow>
+              <mi mathvariant="normal">sin</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mi>θ</mi>
             </mrow>
             <mi>M</mi>
@@ -19852,10 +19802,9 @@
           <mo stretchy="true" form="prefix">(</mo>
           <mfrac>
             <mrow>
-              <mrow>
-                <mi mathvariant="normal">sin</mi>
-                <mo>&#8289;</mo>
-              </mrow>
+              <mi mathvariant="normal">sin</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mi>θ</mi>
             </mrow>
             <mi>M</mi>
@@ -19871,10 +19820,9 @@
           <mo stretchy="true" form="prefix">(</mo>
           <mfrac>
             <mrow>
-              <mrow>
-                <mi mathvariant="normal">sin</mi>
-                <mo>&#8289;</mo>
-              </mrow>
+              <mi mathvariant="normal">sin</mi>
+              <mo>&#8289;</mo>
+              <mspace width="0.167em" />
               <mi>θ</mi>
             </mrow>
             <mi>M</mi>
@@ -19888,10 +19836,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mfrac>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">sin</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">sin</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mi>θ</mi>
           </mrow>
           <mi>M</mi>
@@ -19903,10 +19850,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mfrac>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">sin</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">sin</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mi>θ</mi>
           </mrow>
           <mi>M</mi>
@@ -19918,10 +19864,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mfrac>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">sin</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">sin</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mi>θ</mi>
           </mrow>
           <mi>M</mi>
@@ -19933,10 +19878,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mfrac>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">sin</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">sin</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mi>θ</mi>
           </mrow>
           <mi>M</mi>
@@ -19948,10 +19892,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mfrac>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">sin</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">sin</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mi>θ</mi>
           </mrow>
           <mi>M</mi>
@@ -19963,10 +19906,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mfrac>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">sin</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">sin</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mi>θ</mi>
           </mrow>
           <mi>M</mi>
@@ -19978,10 +19920,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mfrac>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">sin</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">sin</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mi>θ</mi>
           </mrow>
           <mi>M</mi>
@@ -19993,10 +19934,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mfrac>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">sin</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">sin</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mi>θ</mi>
           </mrow>
           <mi>M</mi>
@@ -20008,10 +19948,9 @@
       <mtd columnalign="center" style="text-align: center">
         <mfrac>
           <mrow>
-            <mrow>
-              <mi mathvariant="normal">sin</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">sin</mi>
+            <mo>&#8289;</mo>
+            <mspace width="0.167em" />
             <mi>θ</mi>
           </mrow>
           <mi>M</mi>

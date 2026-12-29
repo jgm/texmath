@@ -28,7 +28,8 @@ import Text.XML.Light
 import Text.TeXMath.Types
 import Text.TeXMath.Unicode.ToUnicode (toUnicode)
 import Text.TeXMath.Shared (getMMLType, handleDownup, everywhereExp,
-                            isUppercaseGreek, isRLSequence, combineStyles)
+                            isUppercaseGreek, isRLSequence, combineStyles,
+                            insertSpaceAroundMathOps)
 import Text.TeXMath.Readers.MathML.MMLDict (getMathMLOperator)
 import qualified Data.Text as T
 import Text.Printf
@@ -42,7 +43,8 @@ writeMathML dt exprs =
         then setAttribute "displaystyle" "true" -- see #314
         else id)
   $ showExp [] $ EGrouped
-  $ map (everywhereExp (handleDownup dt)) exprs
+  $ map (everywhereExp (handleDownup dt))
+  $ exprs
     where isDisplayStyle =
             case exprs of
               [EArray as _] -> dt == DisplayBlock &&
@@ -180,9 +182,6 @@ showExp' tt e =
       in  withAttribute "accent" isaccent $ tunode "mo" x
     _                -> showExp tt e
 
-showExps :: [TextType] -> [Exp] -> [Element]
-showExps tt = map (showExp tt) . insertFunctionApps
-
 -- In a row TeX leaves no space between adjacent relation symbols. The
 -- operator dictionary still supplies their spacing on the outside of a run.
 spaceRelations :: [(Bool, Element)] -> [Element]
@@ -198,21 +197,8 @@ rowItem tt e = (isRelation e, showExp tt e)
         isRelation _               = False
 
 showRow :: [TextType] -> [Exp] -> [Element]
-showRow tt = spaceRelations . map (rowItem tt) . insertFunctionApps
-
-insertFunctionApps :: [Exp] -> [Exp]
--- handle this as a special case, or we get an infinite loop
--- since we insert a new EGrouped to which insertFunctionApp will be applied.
-insertFunctionApps [e@EMathOperator{}, ESymbol _ "\x2061"] =
-  [e, ESymbol Pun "\x2061"]
-insertFunctionApps es' = go es'
- where
-  go [] = []
-  go (e@EMathOperator{} : ESymbol _ "\x2061" : es) =
-    EGrouped [e , ESymbol Pun "\x2061"] : go es
-  go (e@EMathOperator{} : es@(_:_)) =
-    EGrouped [e, ESymbol Pun "\x2061"] : go es
-  go (e:es) = e : go es
+showRow tt = spaceRelations . map (rowItem tt)
+             . insertSpaceAroundMathOps . insertFunctionApps
 
 showExp :: [TextType] -> Exp -> Element
 showExp tt e =
@@ -257,16 +243,16 @@ showExp tt e =
    ESymbol _ x      -> vnode "mo" x
    ESpace x         -> spaceWidth x
    EFraction ft x y -> showFraction tt ft x y
-   ESub x y         -> unode "msub" $ showExps tt [x, y]
-   ESuper x y       -> unode "msup" $ showExps tt [x, y]
-   ESubsup x y z    -> unode "msubsup" $ showExps tt [x, y, z]
-   EUnder _ x y     -> unode "munder" $ showExps tt [x] ++ [showExp' tt y]
+   ESub x y         -> unode "msub" [showExp tt x, showExp tt y]
+   ESuper x y       -> unode "msup" [showExp tt x, showExp tt y]
+   ESubsup x y z    -> unode "msubsup" [showExp tt x, showExp tt y, showExp tt z]
+   EUnder _ x y     -> unode "munder" [showExp tt x, showExp' tt y]
    EOver _ x (ESymbol Accent "\8407") -- see #218, gives better rendering for vectors
-                    -> unode "mover" $ showExps tt [x] ++ [showExp' tt (ESymbol Accent "\8594")]
-   EOver _ x y      -> unode "mover" $ showExps tt [x] ++ [showExp' tt y]
-   EUnderover _ x y z -> unode "munderover" $
-                          showExps tt [x] ++ [showExp' tt y, showExp' tt z]
-   EPhantom x       -> unode "mphantom" $ showExps tt [x]
+                    -> unode "mover" [showExp tt x, showExp' tt (ESymbol Accent "\8594")]
+   EOver _ x y      -> unode "mover" [showExp tt x, showExp' tt y]
+   EUnderover _ x y z -> unode "munderover"
+                          [showExp tt x, showExp' tt y, showExp' tt z]
+   EPhantom x       -> unode "mphantom" [showExp tt x]
    EBoxed x         -> withAttribute "notation" "box" .
                        unode "menclose" $ showExp tt x
    ECancel ForwardSlash x -> withAttribute "notation" "updiagonalstrike" .
@@ -295,3 +281,14 @@ showExp tt e =
 -- Kept as String for Text.XML.Light
 tunode :: String -> T.Text -> Element
 tunode s = unode s . T.unpack
+
+insertFunctionApps :: [Exp] -> [Exp]
+insertFunctionApps es' = go es'
+ where
+  go [] = []
+  go (e@EMathOperator{} : ESymbol st "\x2061" : es) =
+    e : ESymbol st "\x2061" : go es
+  go (e@EMathOperator{} : es@(_:_)) =
+    e : ESymbol Pun "\x2061" : go es
+  go (e:es) = e : go es
+ 

@@ -18,20 +18,19 @@
 <?xml version='1.0' ?>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
   <mrow>
-    <mrow>
-      <mi mathvariant="normal">there exists</mi>
-      <mo>&#8289;</mo>
-    </mrow>
+    <mi mathvariant="normal">there exists</mi>
+    <mo>&#8289;</mo>
+    <mspace width="0.167em" />
     <mrow>
       <mrow>
         <mi>δ</mi>
         <mo>&gt;</mo>
         <mn>0</mn>
       </mrow>
-      <mrow>
-        <mi mathvariant="normal">such that</mi>
-        <mo>&#8289;</mo>
-      </mrow>
+      <mspace width="0.167em" />
+      <mi mathvariant="normal">such that</mi>
+      <mo>&#8289;</mo>
+      <mspace width="0.167em" />
       <mrow>
         <mrow>
           <mi>f</mi>

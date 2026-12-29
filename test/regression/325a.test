@@ -1,0 +1,27 @@
+<<< tex
+n \log n + \frac{1}{2} \log n^2
+>>> mml
+<?xml version='1.0' ?>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow>
+    <mi>n</mi>
+    <mspace width="0.167em" />
+    <mi mathvariant="normal">log</mi>
+    <mo>&#8289;</mo>
+    <mspace width="0.167em" />
+    <mi>n</mi>
+    <mo>+</mo>
+    <mfrac>
+      <mn>1</mn>
+      <mn>2</mn>
+    </mfrac>
+    <mspace width="0.167em" />
+    <mi mathvariant="normal">log</mi>
+    <mo>&#8289;</mo>
+    <mspace width="0.167em" />
+    <msup>
+      <mi>n</mi>
+      <mn>2</mn>
+    </msup>
+  </mrow>
+</math>

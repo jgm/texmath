@@ -28,7 +28,7 @@ import Text.XML.Light
 import Text.TeXMath.Types
 import Text.TeXMath.Shared (isUppercaseGreek, isRLSequence,
                             everywhereExpList, mapExpChildren,
-                            combineStyles)
+                            combineStyles, insertSpaceAroundMathOps)
 import Data.Char (isSymbol, isPunctuation)
 import Data.Either (lefts, isLeft, rights)
 import qualified Data.Text as T
@@ -41,6 +41,7 @@ writeOMML dt = container . concatMap (showExp [])
             . everywhereExpList (handleDownup dt)
             . handleDownupDelims dt
             . everywhereExpList handleScaledDelims
+            . insertSpaceAroundMathOps
     where container = case dt of
                   DisplayBlock  -> \x -> mnode "oMathPara"
                                     [ mnode "oMathParaPr"
@@ -231,7 +232,7 @@ showExp props e =
    EGrouped [ESubsup (ESymbol Op s) y z, w] ->
      [makeNary props "subSup" s y z w]
    EGrouped []      -> [str props "\x200B"] -- avoid dashed box, see #118
-   EGrouped xs      -> concatMap (showExp props) xs
+   EGrouped xs      -> concatMap (showExp props) $ insertSpaceAroundMathOps xs
    EDelimited start end xs ->
                   [ mnode "d" $ mnode "dPr"
                                [ mnodeA "begChr" (T.unpack start) ()

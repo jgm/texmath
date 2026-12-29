@@ -76,38 +76,33 @@
       <mtr>
         <mtd columnalign="left" style="text-align: left">
           <msub>
-            <mrow>
-              <mi mathvariant="normal">div</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">div</mi>
             <mi>x</mi>
           </msub>
+          <mspace width="0.167em" />
           <mi>u</mi>
+          <mspace width="0.167em" />
           <msup>
-            <mrow>
-              <mi mathvariant="normal">div</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">div</mi>
             <mi>x</mi>
           </msup>
+          <mspace width="0.167em" />
           <mi>u</mi>
+          <mspace width="0.167em" />
           <msubsup>
-            <mrow>
-              <mi mathvariant="normal">div</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">div</mi>
             <mi>x</mi>
             <mi>y</mi>
           </msubsup>
+          <mspace width="0.167em" />
           <mi>u</mi>
+          <mspace width="0.167em" />
           <msubsup>
-            <mrow>
-              <mi mathvariant="normal">div</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">div</mi>
             <mi>x</mi>
             <mi>y</mi>
           </msubsup>
+          <mspace width="0.167em" />
           <mi>u</mi>
         </mtd>
         <mtd columnalign="left" style="text-align: left">
@@ -124,12 +119,16 @@
               <mn>0</mn>
             </mrow>
           </munder>
+          <mspace width="0.167em" />
           <mi>u</mi>
+          <mspace width="0.167em" />
           <mover>
             <mi mathvariant="normal">⋆-lim&#39;sup</mi>
             <mi>w</mi>
           </mover>
+          <mspace width="0.167em" />
           <mi>u</mi>
+          <mspace width="0.167em" />
           <munderover>
             <mi mathvariant="normal">⋆-lim&#39;sup</mi>
             <mrow>
@@ -139,7 +138,9 @@
             </mrow>
             <mi>w</mi>
           </munderover>
+          <mspace width="0.167em" />
           <mi>u</mi>
+          <mspace width="0.167em" />
           <munderover>
             <mi mathvariant="normal">⋆-lim&#39;sup</mi>
             <mrow>
@@ -149,6 +150,7 @@
             </mrow>
             <mi>w</mi>
           </munderover>
+          <mspace width="0.167em" />
           <mi>u</mi>
         </mtd>
         <mtd columnalign="left" style="text-align: left">
@@ -158,30 +160,25 @@
       <mtr>
         <mtd columnalign="left" style="text-align: left">
           <msub>
-            <mrow>
-              <mi mathvariant="normal">⋆-lim&#39;sup</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">⋆-lim&#39;sup</mi>
             <mrow>
               <mi>x</mi>
               <mo>→</mo>
               <mn>0</mn>
             </mrow>
           </msub>
+          <mspace width="0.167em" />
           <mi>u</mi>
+          <mspace width="0.167em" />
           <msup>
-            <mrow>
-              <mi mathvariant="normal">⋆-lim&#39;sup</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">⋆-lim&#39;sup</mi>
             <mi>w</mi>
           </msup>
+          <mspace width="0.167em" />
           <mi>u</mi>
+          <mspace width="0.167em" />
           <msubsup>
-            <mrow>
-              <mi mathvariant="normal">⋆-lim&#39;sup</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">⋆-lim&#39;sup</mi>
             <mrow>
               <mi>x</mi>
               <mo>→</mo>
@@ -189,12 +186,11 @@
             </mrow>
             <mi>w</mi>
           </msubsup>
+          <mspace width="0.167em" />
           <mi>u</mi>
+          <mspace width="0.167em" />
           <msubsup>
-            <mrow>
-              <mi mathvariant="normal">⋆-lim&#39;sup</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">⋆-lim&#39;sup</mi>
             <mrow>
               <mi>x</mi>
               <mo>→</mo>
@@ -202,6 +198,7 @@
             </mrow>
             <mi>w</mi>
           </msubsup>
+          <mspace width="0.167em" />
           <mi>u</mi>
         </mtd>
         <mtd columnalign="left" style="text-align: left">
@@ -211,17 +208,17 @@
       <mtr>
         <mtd columnalign="left" style="text-align: left">
           <msub>
-            <mrow>
-              <mi mathvariant="normal">curl</mi>
-              <mo>&#8289;</mo>
-            </mrow>
+            <mi mathvariant="normal">curl</mi>
             <mi>x</mi>
           </msub>
+          <mspace width="0.167em" />
           <mi>v</mi>
+          <mspace width="0.167em" />
           <munder>
             <mi mathvariant="normal">argmax</mi>
             <mi>K</mi>
           </munder>
+          <mspace width="0.167em" />
           <mi>u</mi>
         </mtd>
         <mtd columnalign="left" style="text-align: left">
