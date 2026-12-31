@@ -1,0 +1,17 @@
+<<< tex
+\smallskip + a\medskip + b\bigskip
+x\smallskip ^2
+\displaystyle\medskip y^{\smallskip 3}
+{c\medskip\over\bigskip d}
+\left(\smallskip\right)
+>>> native
+[ ESymbol Ord "+"
+, EIdentifier "a"
+, ESymbol Bin "+"
+, EIdentifier "b"
+, EIdentifier "x"
+, ESuper (EIdentifier "") (ENumber "2")
+, ESuper (EIdentifier "y") (ENumber "3")
+, EFraction NormalFrac (EIdentifier "c") (EIdentifier "d")
+, EDelimited "(" ")" []
+]
