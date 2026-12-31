@@ -1,0 +1,30 @@
+<<< omml
+<m:oMath xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+  <m:phant><m:e><m:r><m:t>a</m:t></m:r></m:e></m:phant>
+  <m:phant>
+    <m:phantPr><m:zeroAsc m:val="1"/><m:zeroDesc m:val="1"/></m:phantPr>
+    <m:e><m:r><m:t>b+c</m:t></m:r></m:e>
+  </m:phant>
+  <m:phant>
+    <m:phantPr><m:show/><m:zeroWid m:val="1"/></m:phantPr>
+    <m:e><m:r><m:t>d</m:t></m:r></m:e>
+  </m:phant>
+  <m:phant>
+    <m:phantPr><m:show m:val="1"/></m:phantPr>
+    <m:e><m:r><m:t>e</m:t></m:r></m:e>
+  </m:phant>
+  <m:phant>
+    <m:phantPr><m:show m:val="0"/><m:zeroDesc m:val="1"/></m:phantPr>
+    <m:e><m:r><m:t>f</m:t></m:r></m:e>
+  </m:phant>
+  <m:phant>
+    <m:phantPr><m:show m:val="off"/></m:phantPr>
+    <m:e><m:r><m:t>g</m:t></m:r></m:e>
+  </m:phant>
+  <m:phant>
+    <m:phantPr><m:show m:val="false"/></m:phantPr>
+    <m:e><m:r><m:t>h</m:t></m:r></m:e>
+  </m:phant>
+</m:oMath>
+>>> tex
+ab + cde\phantom{f}\phantom{g}\phantom{h}

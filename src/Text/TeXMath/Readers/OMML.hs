@@ -435,7 +435,15 @@ elemToExps' element | isElem "m" "nary" element = do
 elemToExps' element | isElem "m" "phant" element = do
   baseExp <- filterChildName (hasElemName "m" "e") element >>=
              elemToBase
-  return [EPhantom baseExp]
+  let showVal = filterChildName (hasElemName "m" "phantPr") element >>=
+                filterChildName (hasElemName "m" "show") >>=
+                findAttrBy (hasElemName "m" "val")
+  -- the base is hidden only if m:show is off. Otherwise m:phant
+  -- just changes its spacing (e.g. a smash)
+  return $
+    if showVal `elem` map Just ["0", "off", "false"]
+       then [EPhantom baseExp]
+       else [baseExp]
 elemToExps' element | isElem "m" "rad" element = do
   let degExps = optionalChildExps "deg" element
   baseExp <- filterChildName (hasElemName "m" "e") element >>=
