@@ -1,0 +1,40 @@
+<<< omml
+<m:oMath xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+  <m:groupChr>
+    <m:groupChrPr><m:chr m:val="→"/></m:groupChrPr>
+    <m:e><m:r><m:t>a</m:t></m:r></m:e>
+  </m:groupChr>
+  <m:groupChr>
+    <m:groupChrPr><m:chr m:val="→"/><m:vertJc m:val="top"/></m:groupChrPr>
+    <m:e><m:r><m:t>b</m:t></m:r></m:e>
+  </m:groupChr>
+  <m:groupChr>
+    <m:groupChrPr><m:chr m:val="→"/><m:vertJc m:val="bot"/></m:groupChrPr>
+    <m:e><m:r><m:t>c</m:t></m:r></m:e>
+  </m:groupChr>
+  <m:groupChr>
+    <m:groupChrPr><m:chr m:val="→"/><m:vertJc/></m:groupChrPr>
+    <m:e><m:r><m:t>d</m:t></m:r></m:e>
+  </m:groupChr>
+  <m:groupChr>
+    <m:groupChrPr><m:chr m:val="→"/><m:pos m:val="top"/></m:groupChrPr>
+    <m:e><m:r><m:t>e</m:t></m:r></m:e>
+  </m:groupChr>
+  <m:groupChr>
+    <m:groupChrPr><m:chr m:val="→"/><m:pos m:val="top"/><m:vertJc m:val="top"/></m:groupChrPr>
+    <m:e><m:r><m:t>f</m:t></m:r></m:e>
+  </m:groupChr>
+  <m:groupChr>
+    <m:groupChrPr><m:chr m:val="→"/><m:pos m:val="top"/><m:vertJc m:val="bot"/></m:groupChrPr>
+    <m:e><m:r><m:t>g</m:t></m:r></m:e>
+  </m:groupChr>
+</m:oMath>
+>>> native
+[ EUnder False (EIdentifier "a") (ESymbol TUnder "\8594")
+, EUnder False (EIdentifier "b") (ESymbol TUnder "\8594")
+, EOver False (ESymbol TUnder "\8594") (EIdentifier "c")
+, EOver False (ESymbol TUnder "\8594") (EIdentifier "d")
+, EUnder False (ESymbol TOver "\8594") (EIdentifier "e")
+, EUnder False (ESymbol TOver "\8594") (EIdentifier "f")
+, EOver False (EIdentifier "g") (ESymbol TOver "\8594")
+]

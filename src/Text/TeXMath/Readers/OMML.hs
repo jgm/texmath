@@ -344,9 +344,11 @@ elemToExps' element | isElem "m" "groupChr" element = do
       pos = gPr >>=
             filterChildName (hasElemName "m" "pos") >>=
             findAttrBy (hasElemName "m" "val")
-      justif = gPr >>=
-               filterChildName (hasElemName "m" "vertJC") >>=
-               findAttrBy (hasElemName "m" "val")
+      -- the default is "top" if there is no m:vertJc,
+      -- but "bot" if it has no m:val
+      justif = maybe "top"
+                 (fromMaybe "bot" . findAttrBy (hasElemName "m" "val")) $
+               gPr >>= filterChildName (hasElemName "m" "vertJc")
   baseExp <- filterChildName (hasElemName "m" "e") element >>=
              elemToBase
   case pos of
@@ -357,8 +359,8 @@ elemToExps' element | isElem "m" "groupChr" element = do
       in
        return $
          case justif of
-           Just "top" | not (isHorizBracket chr')
-                      -> [EUnder False (ESymbol TOver chr') baseExp]
+           "top" | not (isHorizBracket chr')
+                 -> [EUnder False (ESymbol TOver chr') baseExp]
            _ -> [EOver False baseExp (ESymbol TOver chr')]
     _ -> -- bot is default
       let chr' = case chr of
@@ -369,7 +371,7 @@ elemToExps' element | isElem "m" "groupChr" element = do
          case justif of
            _ | isHorizBracket chr' -- e.g. underbrace
              -> [EUnder False baseExp (ESymbol TUnder chr')]
-           Just "top" -> [EUnder False baseExp (ESymbol TUnder chr')]
+           "top" -> [EUnder False baseExp (ESymbol TUnder chr')]
            _ -> [EOver False (ESymbol TUnder chr') baseExp]
   where
     -- horizontal brackets (e.g. underbrace) decorate the base,
